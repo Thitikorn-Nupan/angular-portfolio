@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 
 @Component({
   selector: 'app-about',
@@ -6,35 +6,24 @@ import { Component } from '@angular/core';
   styleUrl: './about.component.css'
 })
 export class AboutComponent {
-  protected readonly description : string = 'THE JOURNEY';
-  protected graduations : {
-    timeline : string,
-    major : string,
-    nameWork : string,
-    shortAddressWork : string,
-    description : string
-  } [];
-  constructor() {
-    this.graduations = [
-      {
-        timeline : '2022 - 2026',
-        major : 'computer science',
-        nameWork:'Rajamangala University of Technology Phra Nakhon (RMUTP)',
-        shortAddressWork : 'Dusit Bangkok, Thailand',
-        description : 'almost of the time i keep to practice programming\n' +
-          'languages including many frameworks\n' +
-          'and i am good for backend (Using java + spring boot\n' +
-          'and JS/TS + Node.js) i like to learn a new thing that way my github has a lots of public projects'
-      },
-      {
-        timeline : '2019 - 2022',
-        major : 'computer business',
-        nameWork:'Pateeppaleepol Technological College',
-        shortAddressWork : 'Bang Khun Thian, Thailand',
-        description : 'already interest about programming languages and\n' +
-          'start practicing basic coding As, Java core , Php core , JS/TS core and apply to build basic\n' +
-          'web application (i was not working with frameworks of these)\n'
-      }
-    ]
-  }
+  protected readonly description = 'THE JOURNEY';
+
+  protected readonly graduations = [
+
+    {
+      timeline: '2019 – 2022',
+      major: 'Computer Business',
+      nameWork: 'Pateeppaleepol Technological College',
+      shortAddressWork: 'Bang Khun Thian, Bangkok, Thailand',
+      description: 'This is where my interest in programming began. I practised the fundamentals of Java, PHP, JavaScript, and TypeScript, then applied them to build my first basic web applications.'
+    },
+    {
+      timeline: '2022 – 2026',
+      major: 'Computer Science',
+      nameWork: 'Rajamangala University of Technology Phra Nakhon (RMUTP)',
+      shortAddressWork: 'Dusit, Bangkok, Thailand',
+      description: 'I spend much of my time practising programming languages and exploring frameworks. My strongest areas are backend development with Java and Spring Boot, and JavaScript or TypeScript with Node.js. I enjoy learning new technologies and applying them to public projects.'
+    },
+
+  ];
 }

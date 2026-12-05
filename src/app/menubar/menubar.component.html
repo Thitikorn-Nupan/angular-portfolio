@@ -1,12 +1,31 @@
-<nav class="navbar navbar-expand-lg navbar-light py-3 bg-dark bg-opacity-75 ">
-  <div class="container px-5">
-    <a class="navbar-brand text-gradient" [href]="aLinks[0].href"><span class="fw-bolder text-primary">{{aLinks[0].text}}</span></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<nav class="navbar navbar-expand-lg portfolio-navbar" aria-label="Main navigation">
+  <div class="container portfolio-navbar__container">
+    <a class="navbar-brand portfolio-navbar__brand" [href]="aLinks[0].href">
+      <svg class="portfolio-navbar__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z" />
+      </svg>
+      {{ aLinks[0].text }}
+    </a>
+    <button class="navbar-toggler portfolio-navbar__toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
+      <ul class="navbar-nav ms-auto portfolio-navbar__links">
         <ng-container *ngFor="let aLink of aLinks; let index = index">
           <ng-container *ngIf="index > 0">
-            <li class="nav-item"><a class="nav-link text-gradient text-uppercase" [href]="aLink.href">{{ aLink.text }}</a>
+            <li class="nav-item">
+              <a class="nav-link portfolio-navbar__link" [href]="aLink.href">
+                <svg class="portfolio-navbar__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path *ngIf="aLink.icon === 'skills'" d="m12 3 1.6 5.1L19 10l-5.4 1.9L12 17l-1.6-5.1L5 10l5.4-1.9L12 3Zm6.5 11 0.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
+                  <path *ngIf="aLink.icon === 'graduation'" d="m3 9 9-4 9 4-9 4-9-4Zm3 2.2v4.1c0 1.7 2.7 3.2 6 3.2s6-1.5 6-3.2v-4.1l-6 2.7-6-2.7Z" />
+                  <path *ngIf="aLink.icon === 'apps'" d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z" />
+                  <path *ngIf="aLink.icon === 'contact'" d="M3 5h18v14H3V5Zm2 2v.5l7 4.4 7-4.4V7l-7 4.4L5 7Z" />
+                </svg>
+                <span>{{ aLink.text }}</span>
+              </a>
+            </li>
           </ng-container>
         </ng-container>
       </ul>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 
 @Component({
   selector: 'app-menubar',
@@ -7,15 +7,15 @@ import { Component } from '@angular/core';
 })
 export class MenubarComponent {
 
-  protected readonly aLinks : {text: string; href: string} []
+  protected readonly aLinks: { text: string; href: string; icon: string } []
 
   constructor() {
     this.aLinks = [
-      {text:'THITIKORN SDE.',href:'#top'},
-      {text:'Skill/Detail',href:'#skills'},
-      {text:'About graduation',href:'#about'},
-      {text:'Public Applications',href:'#apps'},
-      {text:'Contact',href:'#contact'},
+      {text: 'THITIKORN SDE.', href: '#top', icon: 'home'},
+      {text: 'Skill/Detail', href: '#skills', icon: 'skills'},
+      {text: 'About graduation', href: '#about', icon: 'graduation'},
+      {text: 'Public Applications', href: '#apps', icon: 'apps'},
+      {text: 'Contact', href: '#contact', icon: 'contact'},
     ]
   }
 }

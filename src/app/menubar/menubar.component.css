@@ -1,0 +1,138 @@
+.portfolio-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  padding: 0.85rem 0;
+  background: rgba(24, 24, 24, 0.92);
+  border-bottom: 1px solid rgba(255, 193, 7, 0.18);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.portfolio-navbar__container {
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+
+.portfolio-navbar__brand {
+  color: #ffc107;
+  font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.portfolio-navbar__brand:hover,
+.portfolio-navbar__brand:focus-visible {
+  color: #fff3cd;
+}
+
+.portfolio-navbar__icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  vertical-align: -0.12em;
+}
+
+.portfolio-navbar__brand .portfolio-navbar__icon {
+  margin-right: 0.35rem;
+}
+
+.portfolio-navbar__toggler {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(255, 193, 7, 0.55);
+  border-radius: 0.65rem;
+}
+
+.portfolio-navbar__toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.22);
+}
+
+.portfolio-navbar__toggler .navbar-toggler-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  filter: invert(79%) sepia(80%) saturate(1000%) hue-rotate(350deg);
+}
+
+.portfolio-navbar__links {
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.portfolio-navbar__link {
+  position: relative;
+  padding: 0.55rem 0.75rem !important;
+  color: #f8f9fa !important;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.portfolio-navbar__link::after {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.2rem;
+  left: 0.75rem;
+  height: 2px;
+  background: #ffc107;
+  content: '';
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.portfolio-navbar__link:hover,
+.portfolio-navbar__link:focus-visible {
+  color: #ffc107 !important;
+}
+
+.portfolio-navbar__link:hover::after,
+.portfolio-navbar__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 991.98px) {
+  .portfolio-navbar__links {
+    align-items: stretch;
+    gap: 0;
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid rgba(255, 193, 7, 0.16);
+    border-radius: 0.85rem;
+    background: rgba(0, 0, 0, 0.18);
+  }
+
+  .portfolio-navbar__link {
+    padding: 0.75rem 0.85rem !important;
+  }
+
+  .portfolio-navbar__link::after {
+    right: 0.85rem;
+    left: 0.85rem;
+    bottom: 0.35rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .portfolio-navbar {
+    padding: 0.7rem 0;
+  }
+
+  .portfolio-navbar__container {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .portfolio-navbar__brand {
+    font-size: 0.78rem;
+  }
+}
