@@ -6,14 +6,20 @@
       </svg>
       {{ aLinks[0].text }}
     </a>
-    <button class="navbar-toggler portfolio-navbar__toggler" type="button" data-bs-toggle="collapse"
+    <div class="portfolio-navbar__controls">
+      <button class="portfolio-navbar__language" type="button" (click)="switchLanguage()"
+              [disabled]="isLanguageSwitching" [attr.aria-label]="languageAriaLabel">
+        <span [class.is-active]="language === 'th'">TH</span><span aria-hidden="true">/</span><span [class.is-active]="language === 'en'">EN</span>
+      </button>
+      <button class="navbar-toggler portfolio-navbar__toggler" type="button" data-bs-toggle="collapse"
             data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
             aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav ms-auto portfolio-navbar__links">
-        <ng-container *ngFor="let aLink of aLinks; let index = index">
+        <ng-container *ngFor="let aLink of menuLinks; let index = index">
           <ng-container *ngIf="index > 0">
             <li class="nav-item">
               <a class="nav-link portfolio-navbar__link" [href]="aLink.href">
@@ -32,3 +38,11 @@
     </div>
   </div>
 </nav>
+
+<div *ngIf="isLanguageSwitching" class="language-switch-overlay" role="status" aria-live="polite">
+  <div class="language-switch-overlay__popup">
+    <span class="language-switch-overlay__spinner" aria-hidden="true"></span>
+    <strong>{{ switchingMessage }}</strong>
+    <span>{{ switchingHint }}</span>
+  </div>
+</div>

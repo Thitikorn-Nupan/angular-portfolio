@@ -1,7 +1,7 @@
 
 .contact-section {
-  padding: clamp(4rem, 9vw, 7rem) 0;
-  color: #f8f9fa;
+  padding:clamp(4rem, 9vw, 7rem) 0;
+  color:#f8f9fa;
   background: linear-gradient(145deg, rgba(28, 28, 28, 0.96), rgba(11, 11, 11, 0.98));
 }
 
@@ -32,12 +32,12 @@
   line-height: 1.15;
 }
 
-.contact-section__intro {
-  max-width: 35rem;
-  margin: 0 auto;
-  color: rgba(248, 249, 250, 0.72);
-  font-size: clamp(0.95rem, 2vw, 1.05rem);
+.contact-section__intro{
+  max-width:35rem;
+  margin:0 auto;
+  color:rgba(248, 249, 250, 0.72);
   line-height: 1.7;
+  display:none;
 }
 
 .contact-links {

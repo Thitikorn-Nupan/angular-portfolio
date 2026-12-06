@@ -16,6 +16,7 @@ export class DetailsComponent {
     href : string ,
     label : string ,
     imagesDemo? : string[] ,
+    activeImageIndex? : number,
     extraHref? : {
       href : string ,
       label : string ,
@@ -640,5 +641,36 @@ export class DetailsComponent {
 
   private getArrayNumber(length : number): number[] {
     return Array(length).fill(0) // This will create [0, 0, 0, 0, 0],
+  }
+
+  protected getActiveImageIndex(detail: { imagesDemo?: string[], activeImageIndex?: number }): number {
+    return detail.activeImageIndex ?? 0;
+  }
+
+  protected previousImage(detail: { imagesDemo?: string[], activeImageIndex?: number }): void {
+    if (!detail.imagesDemo?.length) return;
+    detail.activeImageIndex = this.getActiveImageIndex(detail) === 0
+      ? detail.imagesDemo.length - 1
+      : this.getActiveImageIndex(detail) - 1;
+  }
+
+  protected nextImage(detail: { imagesDemo?: string[], activeImageIndex?: number }): void {
+    if (!detail.imagesDemo?.length) return;
+    detail.activeImageIndex = (this.getActiveImageIndex(detail) + 1) % detail.imagesDemo.length;
+  }
+
+  protected getResourceLabel(label: string): string {
+    const resource = label.replace(/^"|"$/g, '').trim().toLowerCase();
+
+    if (resource.includes('document') || resource.endsWith('.pdf')) return 'Open PDF document';
+    if (resource.includes('github.com')) return 'Open GitHub repository';
+    if (resource.includes('gitlab.com')) return 'Open GitLab repository';
+    if (resource.startsWith('http')) return 'Open website';
+
+    return label.replace(/^"|"$/g, '').trim() || 'Open resource';
+  }
+
+  protected getResourceUrl(label: string): string {
+    return label.replace(/"/g, '').trim();
   }
 }
