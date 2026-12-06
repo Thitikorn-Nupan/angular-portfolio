@@ -36,7 +36,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
 
   constructor(private readonly languageService: LanguageService) {
     this.aLinks = [
-      {href: 'https://www.facebook.com/mr.thitikorn.nupan/', label: 'Facebook', icon: 'facebook'},
+      {href: 'https://www.facebook.com/thitikornnupan.th', label: 'Facebook', icon: 'facebook'},
       {href: 'https://www.linkedin.com/in/thitikorn-nupan/', label: 'LinkedIn', icon: 'linkedin'},
       {href: 'https://github.com/thitikorn-nupan', label: 'GitHub', icon: 'github'},
       {href: this.resumeUrl, label: 'Resume', icon: 'file', type: 'resume'},

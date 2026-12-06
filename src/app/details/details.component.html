@@ -24,17 +24,25 @@
                 </div>
                 <div *ngIf="detail.imagesDemo?.length" class="app-carousel"
                      [attr.aria-label]="detail.header + ' screenshots'">
-                  <div class="app-carousel__stage">
+                  <div class="app-carousel__stage" [attr.aria-busy]="detail.isImageLoading">
                     <button *ngIf="detail.imagesDemo!.length > 1"
                             class="app-carousel__control app-carousel__control--previous" type="button"
                             (click)="previousImage(detail)"
+                            [disabled]="detail.isImageLoading"
                             [attr.aria-label]="'Previous screenshot of ' + detail.header">&#8592;
                     </button>
                     <img class="app-carousel__image" [src]="detail.imagesDemo![getActiveImageIndex(detail)]"
-                         [alt]="detail.header + ' screenshot ' + (getActiveImageIndex(detail) + 1)"/>
+                         [alt]="detail.header + ' screenshot ' + (getActiveImageIndex(detail) + 1)"
+                         [class.is-loading]="detail.isImageLoading"
+                         (load)="imageLoaded(detail)" (error)="imageLoaded(detail)"/>
+                    <div *ngIf="detail.isImageLoading" class="app-carousel__loader" role="status">
+                      <span class="app-carousel__spinner" aria-hidden="true"></span>
+                      <span>Loading screenshot...</span>
+                    </div>
                     <button *ngIf="detail.imagesDemo!.length > 1"
                             class="app-carousel__control app-carousel__control--next" type="button"
-                            (click)="nextImage(detail)" [attr.aria-label]="'Next screenshot of ' + detail.header">
+                            (click)="nextImage(detail)" [disabled]="detail.isImageLoading"
+                            [attr.aria-label]="'Next screenshot of ' + detail.header">
                       &#8594;
                     </button>
                   </div>

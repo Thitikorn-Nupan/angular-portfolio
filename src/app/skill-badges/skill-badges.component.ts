@@ -10,7 +10,10 @@ export class SkillBadgesComponent {
 
   protected get badges(): string[] {
     return Array.from(this.value.matchAll(/"((?:[^"\\]|\\.)*)"/g))
-      .map((match) => match[1].replace(/\\"/g, '"').trim())
+      .map((match) => match[1]
+        .replace(/\\"/g, '"')
+        .replace(/<br\s*\/?>/gi, '')
+        .trim())
       .filter(Boolean);
   }
 }
