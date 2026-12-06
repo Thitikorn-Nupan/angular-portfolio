@@ -34,6 +34,6 @@ export class PublicAppsComponent {
     {bsTarget: '#portfolioModal16', src: 'assets/images/perfume-shop-app-ic.png', title: 'Perfume Shop'},
     {bsTarget: '#portfolioModal17', src: 'assets/images/review-books-app-ic.png', title: 'Reviews Book'},
     {bsTarget: '#portfolioModal18', src: 'assets/images/maintenance-app-ic.png', title: 'Maintenance System'},
-    {bsTarget: '#portfolioModal19', src: 'assets/images/rest-app-ic.png', title: 'REST APIs Free'}
+    // {bsTarget: '#portfolioModal19', src: 'assets/images/rest-app-ic.png', title: 'REST APIs Free'}
   ];
 }

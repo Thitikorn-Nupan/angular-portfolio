@@ -69,6 +69,38 @@
   height: min(55vh, 430px);
   object-fit: contain;
   border-radius: .65rem;
+  transition: opacity .15s ease;
+}
+
+.app-carousel__image.is-loading {
+  opacity: .35;
+}
+
+.app-carousel__loader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  color: #2c3e50;
+  font-size: .85rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.app-carousel__spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid rgba(44, 62, 80, .2);
+  border-top-color: #c29317;
+  border-radius: 50%;
+  animation: app-carousel-spin .7s linear infinite;
+}
+
+@keyframes app-carousel-spin {
+  to { transform: rotate(360deg); }
 }
 
 .app-carousel__control {
@@ -93,6 +125,11 @@
   background: #ffc107;
   outline: none;
   transform: scale(1.06);
+}
+
+.app-carousel__control:disabled {
+  cursor: wait;
+  opacity: .55;
 }
 
 .app-carousel__control--previous {

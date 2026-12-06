@@ -17,6 +17,9 @@ export class DetailsComponent {
     label : string ,
     imagesDemo? : string[] ,
     activeImageIndex? : number,
+    isImageLoading? : boolean,
+    imageLoadComplete? : boolean,
+    imageMinimumDelayPassed? : boolean,
     extraHref? : {
       href : string ,
       label : string ,
@@ -30,24 +33,24 @@ export class DetailsComponent {
         id : 'portfolioModal1',
         header :'Spring & Spring boot',
         totalStart : this.getArrayNumber(5),
-        skills : `  [<br/>
-                    "Spring Core (Configures , CDI & SID ,AOP , MVC , Beans Annotations)" , <br/>
-                    "Spring Security" , <br/>
-                    "Microservice" , <br/>
-                    "Spring Cloud (Eureka , Gitbackend servers)" , <br/>
-                    "Spring Data (JPA , JDBC , MongoDB)" , <br/>
-                    "Spring MVC (JSP Servlet)" , <br/>
-                    "Testing (JUnit , Mockito)" <br/>
+        skills : `  [
+                    "Spring Core (Configures , CDI & SID ,AOP , MVC , Beans Annotations)" , 
+                    "Spring Security" , 
+                    "Microservice" , 
+                    "Spring Cloud (Eureka , Gitbackend servers)" , 
+                    "Spring Data (JPA , JDBC , MongoDB)" , 
+                    "Spring MVC (JSP Servlet)" , 
+                    "Testing (JUnit , Mockito)" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build rest api for crud many database" , <br/>
-                    "Build rest api for crud many relations table of database (One to Many , ...)" , <br/>
-                    "Build rest api for crud and work with spring security & jwt" , <br/>
-                    "Build rest api for crud and work with spring clouds (Eureka server, Gitbackend)" , <br/>
-                    "Build wep applications work with rest api" , <br/>
-                    "Build rest api for crud and work with mobile application (Android app)"<br/>
+                    [
+                    "Build rest api for crud many database" , 
+                    "Build rest api for crud many relations table of database (One to Many , ...)" , 
+                    "Build rest api for crud and work with spring security & jwt" , 
+                    "Build rest api for crud and work with spring clouds (Eureka server, Gitbackend)" , 
+                    "Build wep applications work with rest api" , 
+                    "Build rest api for crud and work with mobile application (Android app)"
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=spring-boot',
@@ -58,21 +61,21 @@ export class DetailsComponent {
         id : 'portfolioModal2',
         header :'Android studio',
         totalStart : this.getArrayNumber(4),
-        skills : `  [<br/>
-                    "Fundamentals (kotlin/Java OOP , Tools/IDEs , Gradle)" , <br/>
-                    "App Components (Activity/Activity Lifecycle , Intent , Services , ... )" , <br/>
-                    "Layout (Linear , Relative , Constraint , Frame , ... )" , <br/>
-                    "Elements (TextView , Fragments , Dialogs , Toast , Drawer , ... )" , <br/>
-                    "Architecture and Design (MVC)" , <br/>
-                    "Network (Volley)" <br/>
+        skills : `  [
+                    "Fundamentals (kotlin/Java OOP , Tools/IDEs , Gradle)" , 
+                    "App Components (Activity/Activity Lifecycle , Intent , Services , ... )" , 
+                    "Layout (Linear , Relative , Constraint , Frame , ... )" , 
+                    "Elements (TextView , Fragments , Dialogs , Toast , Drawer , ... )" , 
+                    "Architecture and Design (MVC)" , 
+                    "Network (Volley)" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build many mobile apps for learning about components" , <br/>
-                    "Build many mobile apps work with rest api" , <br/>
-                    "Build mobile apps work with rest api for crud mysql" , <br/>
-                    "Build mobile app work for crud sqlite" <br/>
+                    [
+                    "Build many mobile apps for learning about components" , 
+                    "Build many mobile apps work with rest api" , 
+                    "Build mobile apps work with rest api for crud mysql" , 
+                    "Build mobile app work for crud sqlite" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=android',
@@ -83,26 +86,26 @@ export class DetailsComponent {
         id : 'portfolioModal3',
         header :'Node (Js & Ts)',
         totalStart : this.getArrayNumber(5),
-        skills : `  [<br/>
-                    "Node.js Core" , <br/>
-                    "Modules (Common JS , ES)" , <br/>
-                    "Global Install & Local Install" , <br/>
-                    "NPM" , <br/>
-                    "Using Logging (Winston)" , <br/>
-                    "Asynchronous (Promise , Async & Await)" , <br/>
-                    "Working with files (__dirname,__filename)" , <br/>
-                    "Working with APIs (http & express module )" , <br/>
-                    "Working with Database (Sequelize , Mongoose)" , <br/>
-                    "Environment variables" , <br/>
-                    "Template Engines (ejs)" <br/>
+        skills : `  [
+                    "Node.js Core" , 
+                    "Modules (Common JS , ES)" , 
+                    "Global Install & Local Install" , 
+                    "NPM" , 
+                    "Using Logging (Winston)" , 
+                    "Asynchronous (Promise , Async & Await)" , 
+                    "Working with files (__dirname,__filename)" , 
+                    "Working with APIs (http & express module )" , 
+                    "Working with Database (Sequelize , Mongoose)" , 
+                    "Environment variables" , 
+                    "Template Engines (ejs)" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build rest api for crud many database" , <br/>
-                    "Build rest api for crud many relations table of database (One to Many , ...)" , <br/>
-                    "Build rest api for crud and work with security & jwt" , <br/>
-                    "Build wep applications work with rest api" <br/>
+                    [
+                    "Build rest api for crud many database" , 
+                    "Build rest api for crud many relations table of database (One to Many , ...)" , 
+                    "Build rest api for crud and work with security & jwt" , 
+                    "Build wep applications work with rest api" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=node',
@@ -113,23 +116,23 @@ export class DetailsComponent {
         id : 'portfolioModal4',
         header :'Angular',
         totalStart : this.getArrayNumber(5),
-        skills : `  [<br/>
-                    "Typescript Basics (Structural Typing , Type Inference , ...)" , <br/>
-                    "Angular CLI (Angular Basics , ng commands , ...)" , <br/>
-                    "Forms (ReactiveFormsModule , Template-Driven Forms , Dynamic Forms , ...)" , <br/>
-                    "Template (Data & Property & Attribute & Two-way Binding , Input output , ...)" , <br/>
-                    "Built-in directives (Structural Directives , ...)" , <br/>
-                    "Routing (Router links , Route Guards)" ,<br/>
-                    "Unit Testing" ,<br/>
-                    "RxJS Basics (Observer Pattern , Observable lifecycle , ...)" ,<br/>
-                    "Security (HTTP Vulnerabilities , ...)" <br/>
+        skills : `  [
+                    "Typescript Basics (Structural Typing , Type Inference , ...)" , 
+                    "Angular CLI (Angular Basics , ng commands , ...)" , 
+                    "Forms (ReactiveFormsModule , Template-Driven Forms , Dynamic Forms , ...)" , 
+                    "Template (Data & Property & Attribute & Two-way Binding , Input output , ...)" , 
+                    "Built-in directives (Structural Directives , ...)" , 
+                    "Routing (Router links , Route Guards)" ,
+                    "Unit Testing" ,
+                    "RxJS Basics (Observer Pattern , Observable lifecycle , ...)" ,
+                    "Security (HTTP Vulnerabilities , ...)" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build many web applications & rest apis for crud database" , <br/>
-                    "Build many web applications & apply with many frameworks (Spring Boot , Node.js , Docker)" , <br/>
-                    "Build web applications & apply with private rest api (Spring  security & JWT)" <br/>
+                    [
+                    "Build many web applications & rest apis for crud database" , 
+                    "Build many web applications & apply with many frameworks (Spring Boot , Node.js , Docker)" , 
+                    "Build web applications & apply with private rest api (Spring  security & JWT)" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=angular',
@@ -140,22 +143,22 @@ export class DetailsComponent {
         id : 'portfolioModal5',
         header :'React (Js & Ts)',
         totalStart : this.getArrayNumber(3),
-        skills : `  [<br/>
-                    "Typescript Basics (Structural Typing , Type Inference , ...)" , <br/>
-                    "React CLI" , <br/>
-                    "Hooks (useState , useEffect , ...)" , <br/>
-                    "Built-in directives (Structural Directives , ...)" , <br/>
-                    "Routing" ,<br/>
-                    "Forms" ,<br/>
-                    "API Calls" ,<br/>
-                    "Security (HTTP Vulnerabilities , ...)" <br/>
+        skills : `  [
+                    "Typescript Basics (Structural Typing , Type Inference , ...)" , 
+                    "React CLI" , 
+                    "Hooks (useState , useEffect , ...)" , 
+                    "Built-in directives (Structural Directives , ...)" , 
+                    "Routing" ,
+                    "Forms" ,
+                    "API Calls" ,
+                    "Security (HTTP Vulnerabilities , ...)" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build many web applications & rest apis for crud database" , <br/>
-                    "Build many web applications & apply with many frameworks (Spring Boot , Node.js , Docker)" , <br/>
-                    "Build web applications & apply with private rest api (Spring  security & JWT)" <br/>
+                    [
+                    "Build many web applications & rest apis for crud database" , 
+                    "Build many web applications & apply with many frameworks (Spring Boot , Node.js , Docker)" , 
+                    "Build web applications & apply with private rest api (Spring  security & JWT)" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=react',
@@ -166,23 +169,23 @@ export class DetailsComponent {
         id : 'portfolioModal6',
         header :'TypeScript',
         totalStart : this.getArrayNumber(4),
-        skills : `  [<br/>
-                    "Typescript Types (Primitive & Object & Other Types)" , <br/>
-                    "Combining Types (Type Union)" , <br/>
-                    "Data Structures (Map , Set , Array , ...) , <br/>
-                    "Loops and Iterations" , <br/>
-                    "Functions (Overloading , Typing)" , <br/>
-                    "Asynchronous Typescript (Promise , Callback)" <br/>
-                    "Interfaces" , <br/>
-                    "Classes" , <br/>
-                    "Generics" <br/>
+        skills : `  [
+                    "Typescript Types (Primitive & Object & Other Types)" , 
+                    "Combining Types (Type Union)" , 
+                    "Data Structures (Map , Set , Array , ...)" , 
+                    "Loops and Iterations" , 
+                    "Functions (Overloading , Typing)" , 
+                    "Asynchronous Typescript (Promise , Callback)" 
+                    "Interfaces" , 
+                    "Classes" , 
+                    "Generics" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build rest api for crud many database" , <br/>
-                    "Build rest api for crud many relations table of database (One to  Many , ...)" , <br/>
-                    "Build wep applications work with rest api" <br/>
+                    [
+                    "Build rest api for crud many database" , 
+                    "Build rest api for crud many relations table of database (One to  Many , ...)" , 
+                    "Build wep applications work with rest api" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=typescript',
@@ -193,23 +196,23 @@ export class DetailsComponent {
         id : 'portfolioModal7',
         header :'JavaScript',
         totalStart : this.getArrayNumber(4),
-        skills : `  [<br/>
-                    "Javascript Variables (Naming Rules , Scopes)" , <br/>
-                    "Data types" , <br/>
-                    "Data Structures (Map , Set , Array , ...) , <br/>
-                    "Loops and Iterations" , <br/>
-                    "Control Flow (Exception Handling , Conditional Statements , ...) , <br/>
-                    "Functions" , <br/>
-                    "Classes" , <br/>
-                    "Modules (ES , CommonJS)" , <br/>
-                    "Asynchronous JavaScript (Promise , Callback)" <br/>
+        skills : `  [
+                    "Javascript Variables (Naming Rules , Scopes)" , 
+                    "Data types" , 
+                    "Data Structures (Map , Set , Array , ...)" , 
+                    "Loops and Iterations" , 
+                    "Control Flow (Exception Handling , Conditional Statements , ...)" , 
+                    "Functions" , 
+                    "Classes" , 
+                    "Modules (ES , CommonJS)" , 
+                    "Asynchronous JavaScript (Promise , Callback)" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build rest api for crud many database" , <br/>
-                    "Build rest api for crud many relations table of database (One to  Many , ...)" , <br/>
-                    "Build wep applications work with rest api" <br/>
+                    [
+                    "Build rest api for crud many database" , 
+                    "Build rest api for crud many relations table of database (One to  Many , ...)" , 
+                    "Build wep applications work with rest api" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=javascript',
@@ -220,23 +223,23 @@ export class DetailsComponent {
         id : 'portfolioModal8',
         header :'Java',
         totalStart : this.getArrayNumber(5),
-        skills : `  [<br/>
-                    "Java Fundamentals (Data Structures , OOP (Classes) , Packages , ...)" , <br/>
-                    "Exception Handling" , <br/>
-                    "Generics , <br/>
-                    "Build Tools (Maven , Gradle)" , <br/>
-                    "ORM (JPA , JDBC) , <br/>
-                    "Web Frameworks (Spring , Spring Boot)" , <br/>
-                    "Logging Frameworks (Log4J , LogBack)" , <br/>
-                     "Testing (JUnit)" <br/>
+        skills : `  [
+                    "Java Fundamentals (Data Structures , OOP (Classes) , Packages , ...)" , 
+                    "Exception Handling" , 
+                    "Generics" , 
+                    "Build Tools (Maven , Gradle)" , 
+                    "ORM (JPA , JDBC)" , 
+                    "Web Frameworks (Spring , Spring Boot)" , 
+                    "Logging Frameworks (Log4J , LogBack)" , 
+                     "Testing (JUnit)" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build rest api for crud many database" , <br/>
-                    "Build rest api for crud many relations table of database (One to Many , ...)" , <br/>
-                    "Build rest api for mobile applications , <br/>
-                    "Build wep applications work with rest api" <br/>
+                    [
+                    "Build rest api for crud many database" , 
+                    "Build rest api for crud many relations table of database (One to Many , ...)" , 
+                    "Build rest api for mobile applications" , 
+                    "Build wep applications work with rest api" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=java',
@@ -247,22 +250,22 @@ export class DetailsComponent {
         id : 'portfolioModal9',
         header :'Kotlin',
         totalStart : this.getArrayNumber(4),
-        skills : `  [<br/>
-                    "Fundamentals (Data Structures , OOP (Classes) , Packages , ...)" , <br/>
-                    "Exception Handling" , <br/>
-                    "Build Tools (Maven , Gradle)" , <br/>
-                    "ORM (JPA , JDBC) , <br/>
-                    "Web Frameworks (Spring Boot , Android)" , <br/>
-                    "Logging Frameworks (Log4J , LogBack)" , <br/>
-                    "Testing (JUnit)" <br/>
+        skills : `  [
+                    "Fundamentals (Data Structures , OOP (Classes) , Packages , ...)" , 
+                    "Exception Handling" , 
+                    "Build Tools (Maven , Gradle)" , 
+                    "ORM (JPA , JDBC)" , 
+                    "Web Frameworks (Spring Boot , Android)" , 
+                    "Logging Frameworks (Log4J , LogBack)" , 
+                    "Testing (JUnit)" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build rest api for crud many database" , <br/>
-                    "Build rest api for crud many relations table of database (One to Many , ...)" , <br/>
-                    "Build rest api for mobile applications , <br/>
-                    "Build wep applications work with rest api" <br/>
+                    [
+                    "Build rest api for crud many database" , 
+                    "Build rest api for crud many relations table of database (One to Many , ...)" , 
+                    "Build rest api for mobile applications" , 
+                    "Build wep applications work with rest api" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=kotlin',
@@ -273,21 +276,21 @@ export class DetailsComponent {
         id : 'portfolioModal10',
         header :'SQL Server',
         totalStart : this.getArrayNumber(5),
-        skills : `  [<br/>
-                    "Basic SQL Syntax (Keywords , Data types , Operators)" , <br/>
-                    "Data Manipulation Language (Insert , Select , ...)" , <br/>
-                    "Aggregate Queries (COUNT(...) , SUM(...) , ...)" , <br/>
-                    "Data Constraints (UNIQUE Constraint , PRIMARY KEY Constraint , ...)" , <br/>
-                    "SQL JOIN Queries" , <br/>
-                    "Subquery" , <br/>
-                    "Views" <br/>
+        skills : `  [
+                    "Basic SQL Syntax (Keywords , Data types , Operators)" , 
+                    "Data Manipulation Language (Insert , Select , ...)" , 
+                    "Aggregate Queries (COUNT(...) , SUM(...) , ...)" , 
+                    "Data Constraints (UNIQUE Constraint , PRIMARY KEY Constraint , ...)" , 
+                    "SQL JOIN Queries" , 
+                    "Subquery" , 
+                    "Views" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build many sql relations (One to One , One to Many , ...)" , <br/>
-                    "Build many sql statement for fix some business problems" , <br/>
-                    "Build many sql work with many programing languages" <br/>
+                    [
+                    "Build many sql relations (One to One , One to Many , ...)" , 
+                    "Build many sql statement for fix some business problems" , 
+                    "Build many sql work with many programing languages" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=mysql',
@@ -298,21 +301,21 @@ export class DetailsComponent {
         id : 'portfolioModal11',
         header :'MySQL',
         totalStart : this.getArrayNumber(5),
-        skills : `  [<br/>
-                    "Basic SQL Syntax (Keywords , Data types , Operators)" , <br/>
-                    "Data Manipulation Language (Insert , Select , ...)" , <br/>
-                    "Aggregate Queries (COUNT(...) , SUM(...) , ...)" , <br/>
-                    "Data Constraints (UNIQUE Constraint , PRIMARY KEY Constraint , ...)" , <br/>
-                    "SQL JOIN Queries" , <br/>
-                    "Subquery" , <br/>
-                    "Views" <br/>
+        skills : `  [
+                    "Basic SQL Syntax (Keywords , Data types , Operators)" , 
+                    "Data Manipulation Language (Insert , Select , ...)" , 
+                    "Aggregate Queries (COUNT(...) , SUM(...) , ...)" , 
+                    "Data Constraints (UNIQUE Constraint , PRIMARY KEY Constraint , ...)" , 
+                    "SQL JOIN Queries" , 
+                    "Subquery" , 
+                    "Views" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build many sql relations (One to One , One to Many , ...)" , <br/>
-                    "Build many sql statement for fix some business problems" , <br/>
-                    "Build many sql work with many programing languages" <br/>
+                    [
+                    "Build many sql relations (One to One , One to Many , ...)" , 
+                    "Build many sql statement for fix some business problems" , 
+                    "Build many sql work with many programing languages" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=mysql',
@@ -323,18 +326,18 @@ export class DetailsComponent {
         id : 'portfolioModal12',
         header :'PostgreSQL',
         totalStart : this.getArrayNumber(4),
-        skills : `  [<br/>
-                    "Basic SQL Syntax (Keywords , Data types , Operators)" , <br/>
-                    "Data Manipulation Language (Insert , Select , ...)" , <br/>
-                    "Aggregate Queries (COUNT(...) , SUM(...) , ...)" , <br/>
-                    "Data Constraints (UNIQUE Constraint , PRIMARY KEY Constraint , ...)" , <br/>
-                    "SQL JOIN Queries" , <br/>
+        skills : `  [
+                    "Basic SQL Syntax (Keywords , Data types , Operators)" , 
+                    "Data Manipulation Language (Insert , Select , ...)" , 
+                    "Aggregate Queries (COUNT(...) , SUM(...) , ...)" , 
+                    "Data Constraints (UNIQUE Constraint , PRIMARY KEY Constraint , ...)" , 
+                    "SQL JOIN Queries" , 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Build many sql relations (One to One , One to Many , ...)" , <br/>
-                    "Build many sql work with many programing languages" <br/>
+                    [
+                    "Build many sql relations (One to One , One to Many , ...)" , 
+                    "Build many sql work with many programing languages" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=mysql',
@@ -345,19 +348,19 @@ export class DetailsComponent {
         id : 'portfolioModal13',
         header :'Git',
         totalStart : this.getArrayNumber(5),
-        skills : `  [<br/>
-                    "GitHub CLI" , <br/>
-                    "Repositories (Cloning , Pushing , Pulling , ...)" , <br/>
-                    "Branching Basics" , <br/>
-                    "Merge Strategies (Fast Forward (FF) , Non-Fast Forward , Cherry Picking , ...)" , <br/>
-                    "Working in a Team" , <br/>
+        skills : `  [
+                    "GitHub CLI" , 
+                    "Repositories (Cloning , Pushing , Pulling , ...)" , 
+                    "Branching Basics" , 
+                    "Merge Strategies (Fast Forward (FF) , Non-Fast Forward , Cherry Picking , ...)" , 
+                    "Working in a Team" , 
                      ]
         `,
         experiences : `
-                    [<br/>
-                    "Apply to many frameworks (Spring boot , Node.js , Angular , ...)" , <br/>
-                    "Remote application to Github server" , <br/>
-                    "Manage application on Github server" <br/>
+                    [
+                    "Apply to many frameworks (Spring boot , Node.js , Angular , ...)" , 
+                    "Remote application to Github server" , 
+                    "Manage application on Github server" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories',
@@ -368,20 +371,20 @@ export class DetailsComponent {
         id : 'portfolioModal14',
         header :'Docker',
         totalStart : this.getArrayNumber(4),
-        skills : `  [<br/>
-                    "Docker Desktop (Window)" , <br/>
-                    "Structure of a Dockerfile" , <br/>
-                    "Docker Compose (Files)" , <br/>
-                    "Containers concept" , <br/>
-                    "Shell Commands (Docker CLI) , <br/>
-                    "Volume Mounts" , <br/>
-                     "Using Third Party Images (Databases , Frameworks)" <br/>
+        skills : `  [
+                    "Docker Desktop (Window)" , 
+                    "Structure of a Dockerfile" , 
+                    "Docker Compose (Files)" , 
+                    "Containers concept" , 
+                    "Shell Commands (Docker CLI)" , 
+                    "Volume Mounts" , 
+                     "Using Third Party Images (Databases , Frameworks)" 
                      ]
         `,
         experiences : `
-                    [<br/>
-                    "Build many web applications & rest apis for crud database on  containers" , <br/>
-                    "Build many web applications & apply with many frameworks on containers (Spring Boot , Node.js , ...)" <br/>
+                    [
+                    "Build many web applications & rest apis for crud database on  containers" , 
+                    "Build many web applications & apply with many frameworks on containers (Spring Boot , Node.js , ...)" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=docker',
@@ -392,18 +395,18 @@ export class DetailsComponent {
         id : 'portfolioModal15',
         header :'Linux (Ubuntu)',
         totalStart : this.getArrayNumber(4),
-        skills : `  [<br/>
-                    "Command Line Basics" , <br/>
-                    "File System Hierarchy" , <br/>
-                    "Shell Scripting" <br/>
+        skills : `  [
+                    "Command Line Basics" , 
+                    "File System Hierarchy" , 
+                    "Shell Scripting" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Apply with Docker" , <br/>
-                    "Deploy Applications" , <br/>
-                    "Setup Apache for static website" , <br/>
-                    "Manage Port Applications" <br/>
+                    [
+                    "Apply with Docker" , 
+                    "Deploy Applications" , 
+                    "Setup Apache for static website" , 
+                    "Manage Port Applications" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories',
@@ -414,29 +417,29 @@ export class DetailsComponent {
         header :'Perfumes Shop',
         totalStart : this.getArrayNumber(5),
         // Spring & Angular
-        skills : `  [<br/>
-                    "Spring security" , <br/>
-                    "JWT Authentication" , <br/>
-                    "Rules & Authorities" , <br/>
-                    "Time Expiry JWT" , <br/>
-                    "JDBC Template & JPA Hibernate" , <br/>
-                    "Handler Exceptions" , <br/>
-                    "MySQL Database" , <br/>
-                    "Relations Tables" , <br/>
-                    "APIs Strip For Payments" , <br/>
-                    "Transfer Files" , <br/>
-                    "HTTP Protocol" , <br/>
-                    "Angular Route guards" , <br/>
-                    "Reactive Forms" ,<br/>
-                    "Routing" ,<br/>
-                    "Observable" ,<br/>
-                    "Bootstrap 5" ,<br/>
-                    "Files" ,<br/>
-                    "Parents & Child Components" <br/>
+        skills : `  [
+                    "Spring security" , 
+                    "JWT Authentication" , 
+                    "Rules & Authorities" , 
+                    "Time Expiry JWT" , 
+                    "JDBC Template & JPA Hibernate" , 
+                    "Handler Exceptions" , 
+                    "MySQL Database" , 
+                    "Relations Tables" , 
+                    "APIs Strip For Payments" , 
+                    "Transfer Files" , 
+                    "HTTP Protocol" , 
+                    "Angular Route guards" , 
+                    "Reactive Forms" ,
+                    "Routing" ,
+                    "Observable" ,
+                    "Bootstrap 5" ,
+                    "Files" ,
+                    "Parents & Child Components" 
                     ]
         `,
         experiences : `
-                    [<br/>
+                    [
 
                     ]
         `,
@@ -461,27 +464,27 @@ export class DetailsComponent {
         id : 'portfolioModal17',
         header :'Reviews Book',
         totalStart : this.getArrayNumber(5),
-        skills : `  [<br/>
-                    "Spring security" , <br/>
-                    "JWT Authentication" , <br/>
-                    "Rules & Authorities" , <br/>
-                    "Time Expiry JWT" , <br/>
-                    "JPA Hibernate" , <br/>
-                    "Handler Exceptions" , <br/>
-                    "MySQL Database" , <br/>
-                    "Relations Tables" , <br/>
-                    "Transfer Files" , <br/>
-                    "HTTP Protocol" , <br/>
-                    "Template-driven Forms" ,<br/>
-                    "Routing" ,<br/>
-                    "Observable" ,<br/>
-                    "Tailwind Flowbite" ,<br/>
-                    "Files" ,<br/>
-                    "Parents & Child Components" <br/>
+        skills : `  [
+                    "Spring security" , 
+                    "JWT Authentication" , 
+                    "Rules & Authorities" , 
+                    "Time Expiry JWT" , 
+                    "JPA Hibernate" , 
+                    "Handler Exceptions" , 
+                    "MySQL Database" , 
+                    "Relations Tables" , 
+                    "Transfer Files" , 
+                    "HTTP Protocol" , 
+                    "Template-driven Forms" ,
+                    "Routing" ,
+                    "Observable" ,
+                    "Tailwind Flowbite" ,
+                    "Files" ,
+                    "Parents & Child Components" 
                     ]
         `,
         experiences : `
-                    [<br/>
+                    [
 
                     ]
         `,
@@ -503,25 +506,25 @@ export class DetailsComponent {
         id : 'portfolioModal18',
         header :'Maintenance System',
         totalStart : this.getArrayNumber(5),
-        skills : `  [<br/>
-                    "Spring security" , <br/>
-                    "JWT Authentication" , <br/>
-                    "Rules & Authorities" , <br/>
-                    "Time Expiry JWT" , <br/>
-                    "JPA Hibernate" , <br/>
-                    "Handler Exceptions" , <br/>
-                    "MySQL Database" , <br/>
-                    "Relations Tables" , <br/>
-                    "HTTP Protocol" , <br/>
-                    "Template-driven Forms" ,<br/>
-                    "Routing" ,<br/>
-                    "Observable" ,<br/>
-                    "Bootstrap 5" ,<br/>
-                    "Parents & Child Components" <br/>
+        skills : `  [
+                    "Spring security" , 
+                    "JWT Authentication" , 
+                    "Rules & Authorities" , 
+                    "Time Expiry JWT" , 
+                    "JPA Hibernate" , 
+                    "Handler Exceptions" , 
+                    "MySQL Database" , 
+                    "Relations Tables" , 
+                    "HTTP Protocol" , 
+                    "Template-driven Forms" ,
+                    "Routing" ,
+                    "Observable" ,
+                    "Bootstrap 5" ,
+                    "Parents & Child Components" 
                     ]
         `,
         experiences : `
-                    [<br/>
+                    [
 
                     ]
         `,
@@ -551,18 +554,18 @@ export class DetailsComponent {
         id : 'portfolioModal19',
         header :'REST API\'s Free',
         totalStart : this.getArrayNumber(5),
-        skills : `  [<br/>
-                    "JDBC Template" , <br/>
-                    "Handler Exceptions" , <br/>
-                    "MySQL Database" , <br/>
-                    "Relations Tables" , <br/>
-                    "Microservices" , <br/>
-                    "Parent & Child Modules" , <br/>
-                    "HTTP Protocol" <br/>
+        skills : `  [
+                    "JDBC Template" , 
+                    "Handler Exceptions" , 
+                    "MySQL Database" , 
+                    "Relations Tables" , 
+                    "Microservices" , 
+                    "Parent & Child Modules" , 
+                    "HTTP Protocol" 
                     ]
         `,
         experiences : `
-                    [<br/>
+                    [
                     ]
         `,
         href:'assets/pdf/doc-rest-api.pdf',
@@ -576,19 +579,19 @@ export class DetailsComponent {
         id : 'portfolioModal20',
         header :'GitLab',
         totalStart : this.getArrayNumber(4),
-        skills : `  [<br/>
-                    "Git CLI" , <br/>
-                    "Repositories (Cloning , Pushing , Pulling , ...)" , <br/>
-                    "Branching Basics" , <br/>
-                    "Merge Strategies (Fast Forward (FF) , Non-Fast Forward , Cherry Picking , ...)" , <br/>
-                    "Working in a Team" , <br/>
+        skills : `  [
+                    "Git CLI" , 
+                    "Repositories (Cloning , Pushing , Pulling , ...)" , 
+                    "Branching Basics" , 
+                    "Merge Strategies (Fast Forward (FF) , Non-Fast Forward , Cherry Picking , ...)" , 
+                    "Working in a Team" , 
                      ]
         `,
         experiences : `
-                    [<br/>
-                    "Apply to many frameworks (Spring boot , Node.js , Angular , ...)" , <br/>
-                    "Remote application to Gitlab server" , <br/>
-                    "Manage application on Gitlab server" <br/>
+                    [
+                    "Apply to many frameworks (Spring boot , Node.js , Angular , ...)" , 
+                    "Remote application to Gitlab server" , 
+                    "Manage application on Gitlab server" 
                     ]
         `,
         href:'https://gitlab.com/thitikorn-nupan',
@@ -598,18 +601,18 @@ export class DetailsComponent {
         id : 'portfolioModal21',
         header :'Jenkins',
         totalStart : this.getArrayNumber(3),
-        skills : `  [<br/>
-                    "CI/CD Principles (Syntax , Components , ...)" , <br/>
-                    "Jenkins Architecture" , <br/>
-                    "Installation and Configuration" , <br/>
-                    "Version Control Systems (Git and GitHub , GitLab)" , <br/>
-                    "Security and Credentials Management"  <br/>
+        skills : `  [
+                    "CI/CD Principles (Syntax , Components , ...)" , 
+                    "Jenkins Architecture" , 
+                    "Installation and Configuration" , 
+                    "Version Control Systems (Git and GitHub , GitLab)" , 
+                    "Security and Credentials Management"  
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Apply with Docker" , <br/>
-                    "Auto Deploy Applications"  <br/>
+                    [
+                    "Apply with Docker" , 
+                    "Auto Deploy Applications"  
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=jenkins',
@@ -619,16 +622,16 @@ export class DetailsComponent {
         id : 'portfolioModal22',
         header :'Jira',
         totalStart : this.getArrayNumber(3),
-        skills : `  [<br/>
-                    "The fundamental unit tracking work (Task, Bug , Story , Epic)" , <br/>
-                    "A collection of issues for a specific goal or team." , <br/>
-                    "Visualizes workflow (Scrum/Kanban) for tasks." , <br/>
-                    "The lifecycle of an issue (To Do, In Progress, Done)" <br/>
+        skills : `  [
+                    "The fundamental unit tracking work (Task, Bug , Story , Epic)" , 
+                    "A collection of issues for a specific goal or team." , 
+                    "Visualizes workflow (Scrum/Kanban) for tasks." , 
+                    "The lifecycle of an issue (To Do, In Progress, Done)" 
                     ]
         `,
         experiences : `
-                    [<br/>
-                    "Used by teams to plan, track, and manage any type of work, especially in Agile development"  <br/>
+                    [
+                    "Used by teams to plan, track, and manage any type of work, especially in Agile development"  
                     ]
         `,
         href:'',
@@ -647,16 +650,52 @@ export class DetailsComponent {
     return detail.activeImageIndex ?? 0;
   }
 
-  protected previousImage(detail: { imagesDemo?: string[], activeImageIndex?: number }): void {
-    if (!detail.imagesDemo?.length) return;
+  protected previousImage(detail: { imagesDemo?: string[], activeImageIndex?: number, isImageLoading?: boolean }): void {
+    if (!detail.imagesDemo?.length || detail.isImageLoading) return;
+    this.startImageLoading(detail);
     detail.activeImageIndex = this.getActiveImageIndex(detail) === 0
       ? detail.imagesDemo.length - 1
       : this.getActiveImageIndex(detail) - 1;
   }
 
-  protected nextImage(detail: { imagesDemo?: string[], activeImageIndex?: number }): void {
-    if (!detail.imagesDemo?.length) return;
+  protected nextImage(detail: { imagesDemo?: string[], activeImageIndex?: number, isImageLoading?: boolean }): void {
+    if (!detail.imagesDemo?.length || detail.isImageLoading) return;
+    this.startImageLoading(detail);
     detail.activeImageIndex = (this.getActiveImageIndex(detail) + 1) % detail.imagesDemo.length;
+  }
+
+  private startImageLoading(detail: {
+    isImageLoading?: boolean;
+    imageLoadComplete?: boolean;
+    imageMinimumDelayPassed?: boolean;
+  }): void {
+    detail.isImageLoading = true;
+    detail.imageLoadComplete = false;
+    detail.imageMinimumDelayPassed = false;
+
+    setTimeout(() => {
+      detail.imageMinimumDelayPassed = true;
+      this.finishImageLoading(detail);
+    }, 2000);
+  }
+
+  protected imageLoaded(detail: {
+    isImageLoading?: boolean;
+    imageLoadComplete?: boolean;
+    imageMinimumDelayPassed?: boolean;
+  }): void {
+    detail.imageLoadComplete = true;
+    this.finishImageLoading(detail);
+  }
+
+  private finishImageLoading(detail: {
+    isImageLoading?: boolean;
+    imageLoadComplete?: boolean;
+    imageMinimumDelayPassed?: boolean;
+  }): void {
+    if (detail.imageLoadComplete && detail.imageMinimumDelayPassed) {
+      detail.isImageLoading = false;
+    }
   }
 
   protected getResourceLabel(label: string): string {
