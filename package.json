@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build --base-href \"http://www.thitikorn-nupan.com/app/portfolio/\"",
+    "build:git": "ng build --base-href \"/angular-portfolio/\"",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
