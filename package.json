@@ -4,8 +4,9 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build --base-href \"http://www.thitikorn-nupan.com/app/portfolio/\"",
+    "build": "ng build --base-href \"/angular-portfolio/\"",
     "build:git": "ng build --base-href \"/angular-portfolio/\"",
+    "build:site": "ng build --base-href \"http://www.thitikorn-nupan.com/app/portfolio/\"",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
