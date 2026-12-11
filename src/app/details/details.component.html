@@ -1,5 +1,6 @@
 <ng-container *ngFor="let detail of details; let i = index">
-  <div class="portfolio-modal modal fade" [id]="detail.id" tabIndex="-1" aria-labelledby="portfolioModal1" aria-hidden="true">
+  <div class="portfolio-modal modal fade" [id]="detail.id" tabIndex="-1" aria-labelledby="portfolioModal1"
+       aria-hidden="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-header border-0">
@@ -9,64 +10,90 @@
           <div class="container">
             <div class="row justify-content-center">
               <div class="col-lg-8">
-                <!--<h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">{{detail.header}}</h2>-->
-                <h1 class="display-5 fw-bolder mb-0 text-center"><span class="text-gradient d-inline">{{detail.header}}</span></h1>
-                <div class="divider-custom">
-                  <div class="divider-custom-line" ></div>
-                  <ng-container *ngFor="let start of detail.totalStart; ">
-                    <div class="divider-custom-icon" style="color: #a87c04"><img width="45px" [src]="'https://img.icons8.com/?size=100&id=8ggStxqyboK5&format=png&color=000000'"></div>
-                  </ng-container>
-                  <div class="divider-custom-line"></div>
+                <div class="details-hero">
+                  <p class="details-hero__eyebrow">Project showcase</p>
+                  <h1 class="details-hero__title"><span class="text-gradient">{{ detail.header }}</span></h1>
+                  <div class="details-rating" role="img"
+                       [attr.aria-label]="detail.totalStart.length + ' out of 5 stars'">
+                    <span class="details-rating__line" aria-hidden="true"></span>
+                    <span class="details-rating__stars" aria-hidden="true"><span
+                      *ngFor="let start of detail.totalStart">★</span></span>
+                    <span class="details-rating__line" aria-hidden="true"></span>
+                  </div>
+                  <!--<p class="details-hero__caption">A closer look at the tools and experience behind this project.</p>-->
                 </div>
-                <div>
-                  <ng-container *ngIf="detail.imagesDemo">
-                    <ng-container  *ngFor="let imageDemo of detail.imagesDemo">
-                      <img class="img-fluid p-5" style="
-                          width: 550px; /* Optional: Set a fixed width */
-                          border-radius: 15px; /* Adds a uniform 15px radius to all corners */
-                          border: 5px solid #ccc; /* Optional: Adds a border around the image */
-                          margin: 5px;
-                        " [src]="imageDemo"/>
-                    </ng-container>
-                  </ng-container>
+                <div *ngIf="detail.imagesDemo?.length" class="app-carousel"
+                     [attr.aria-label]="detail.header + ' screenshots'">
+                  <div class="app-carousel__stage" [attr.aria-busy]="detail.isImageLoading">
+                    <button *ngIf="detail.imagesDemo!.length > 1"
+                            class="app-carousel__control app-carousel__control--previous" type="button"
+                            (click)="previousImage(detail)"
+                            [disabled]="detail.isImageLoading"
+                            [attr.aria-label]="'Previous screenshot of ' + detail.header">&#8592;
+                    </button>
+                    <img class="app-carousel__image" [src]="detail.imagesDemo![getActiveImageIndex(detail)]"
+                         [alt]="detail.header + ' screenshot ' + (getActiveImageIndex(detail) + 1)"
+                         [class.is-loading]="detail.isImageLoading"
+                         (load)="imageLoaded(detail)" (error)="imageLoaded(detail)"/>
+                    <div *ngIf="detail.isImageLoading" class="app-carousel__loader" role="status">
+                      <span class="app-carousel__spinner" aria-hidden="true"></span>
+                      <span>Loading screenshot...</span>
+                    </div>
+                    <button *ngIf="detail.imagesDemo!.length > 1"
+                            class="app-carousel__control app-carousel__control--next" type="button"
+                            (click)="nextImage(detail)" [disabled]="detail.isImageLoading"
+                            [attr.aria-label]="'Next screenshot of ' + detail.header">
+                      &#8594;
+                    </button>
+                  </div>
+                  <div class="app-carousel__meta" *ngIf="detail.imagesDemo!.length > 1">
+                    <span>Screenshot {{ getActiveImageIndex(detail) + 1 }} of {{ detail.imagesDemo!.length }}</span>
+                    <span class="app-carousel__dots" aria-hidden="true"><i
+                      *ngFor="let image of detail.imagesDemo; let imageIndex = index"
+                      [class.is-active]="imageIndex === getActiveImageIndex(detail)"></i></span>
+                  </div>
                 </div>
-                <p>
-                  <code [style]="{'display':'block'}">
-                    <br/>
-                    <code [style]="{'backgroundColor':'#f1f1f1','padding':'2px'}">"Skills"</code> :
-                    <div [innerHTML]="detail.skills"></div>
-                    <ng-container *ngIf="!detail.disableResource">
-                      ,
-                      <br/>
-                    </ng-container>
-                    <ng-container *ngIf="(i != 15 && i != 16 && i != 17 && i != 18)">
-                      <code  [style]="{'backgroundColor':'#f1f1f1','padding':'2px'}">"Experiences"</code> :
-                      <div [innerHTML]="detail.experiences"></div>
-                      <ng-container *ngIf="!detail.disableResource">
-                        ,
-                        <br/>
-                      </ng-container>
-                    </ng-container>
-                    <ng-container *ngIf="!detail.disableResource">
-                      <code [style]="{'backgroundColor':'#f1f1f1','padding':'2px'}">"Sources"</code> :
+                <div class="details-info">
+                  <div class="details-info__row"><span class="details-info__label">Skills</span>
+                    <app-skill-badges [value]="detail.skills"></app-skill-badges>
+                  </div>
+                  <div class="details-info__row" *ngIf="(i != 15 && i != 16 && i != 17 && i != 18)">
+                    <span class="details-info__label">Experiences</span>
+                    <app-skill-badges [value]="detail.experiences"></app-skill-badges>
+                  </div>
+                  <div class="details-info__row" *ngIf="!detail.disableResource">
+                    <span class="details-info__label">Sources</span>
+                    <div class="details-info__links">
                       <ng-container *ngIf="!detail.extraHref">
-                        <a [style]="{'backgroundColor':'#f1f1f1','padding':'2px','textDecoration': 'none' ,'color':'#2c3e50'}"  [href]="detail.href" target="_blank">{{detail.label}}</a>
+                        <a class="details-info__link" [href]="detail.href" target="_blank"
+                           rel="noopener noreferrer">
+                          <span>{{ getResourceLabel(detail.label) }}</span>
+                          <small>{{ getResourceUrl(detail.href) }}</small>
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 17 17 7m-8 0h8v8"/>
+                          </svg>
+                        </a>
                       </ng-container>
-                      <ng-container *ngIf="detail.extraHref"><br/>
-                        [
-                        <br/>
-                        <a [style]="{'backgroundColor':'#f1f1f1','padding':'2px','textDecoration': 'none' ,'color':'#2c3e50'}"  [href]="detail.href" target="_blank">{{detail.label}}</a>
-                        ,
-                        <br/>
-                        <a [style]="{'backgroundColor':'#f1f1f1','padding':'2px','textDecoration': 'none' ,'color':'#2c3e50'}"  [href]="detail.extraHref.href" target="_blank">{{detail.extraHref.label}}</a>
-                        <br/>
-                        ]
+                      <ng-container *ngIf="detail.extraHref">
+                        <a class="details-info__link" [href]="detail.href" target="_blank" rel="noopener noreferrer">
+                          <span>{{ getResourceLabel(detail.label) }}</span>
+                          <small>{{ getResourceUrl(detail.href) }}</small>
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 17 17 7m-8 0h8v8"/>
+                          </svg>
+                        </a>
+                        <a class="details-info__link" [href]="detail.extraHref.href" target="_blank"
+                           rel="noopener noreferrer">
+                          <span>{{ getResourceLabel(detail.extraHref.label) }}</span>
+                          <small>{{ getResourceUrl(detail.extraHref.href) }}</small>
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 17 17 7m-8 0h8v8"/>
+                          </svg>
+                        </a>
                       </ng-container>
-                      <br/>
-                    </ng-container>
-
-                  </code>
-                </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

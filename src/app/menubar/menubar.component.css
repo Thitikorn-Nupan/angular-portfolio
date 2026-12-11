@@ -52,6 +52,44 @@
   border-radius: 0.65rem;
 }
 
+.portfolio-navbar__controls {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  order: 2;
+}
+
+.portfolio-navbar__language {
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+  padding: .42rem .6rem;
+  border: 1px solid rgba(255, 193, 7, .45);
+  border-radius: .55rem;
+  color: rgba(248, 249, 250, .65);
+  background: transparent;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  cursor: pointer;
+}
+
+.portfolio-navbar__language span.is-active {
+  color: #ffc107;
+}
+
+.portfolio-navbar__language:hover,
+.portfolio-navbar__language:focus-visible {
+  border-color: #ffc107;
+  color: #fff3cd;
+  outline: none;
+}
+
+.portfolio-navbar__language:disabled {
+  cursor: wait;
+  opacity: .8;
+}
+
 .portfolio-navbar__toggler:focus {
   box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.22);
 }
@@ -65,6 +103,10 @@
 .portfolio-navbar__links {
   gap: 0.25rem;
   align-items: center;
+}
+
+.portfolio-navbar .navbar-collapse {
+  order: 1;
 }
 
 .portfolio-navbar__link {
@@ -101,6 +143,10 @@
 }
 
 @media (max-width: 991.98px) {
+  .portfolio-navbar .navbar-collapse {
+    order: 3;
+  }
+
   .portfolio-navbar__links {
     align-items: stretch;
     gap: 0;
@@ -120,6 +166,53 @@
     left: 0.85rem;
     bottom: 0.35rem;
   }
+}
+
+.language-switch-overlay {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, .82);
+}
+
+.language-switch-overlay__popup {
+  display: flex;
+  min-width: min(88vw, 20rem);
+  flex-direction: column;
+  align-items: center;
+  gap: .7rem;
+  padding: 2rem 2.25rem;
+  border: 1px solid rgba(255, 193, 7, .4);
+  border-radius: 1rem;
+  color: #fff;
+  background: #242424;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .45);
+  text-align: center;
+}
+
+.language-switch-overlay__popup strong {
+  color: #ffc107;
+  font-size: 1rem;
+}
+
+.language-switch-overlay__popup > span:last-child {
+  color: rgba(255, 255, 255, .68);
+  font-size: .82rem;
+}
+
+.language-switch-overlay__spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 3px solid rgba(255, 193, 7, .22);
+  border-top-color: #ffc107;
+  border-radius: 50%;
+  animation: language-spinner .8s linear infinite;
+}
+
+@keyframes language-spinner {
+  to { transform: rotate(360deg); }
 }
 
 @media (max-width: 400px) {

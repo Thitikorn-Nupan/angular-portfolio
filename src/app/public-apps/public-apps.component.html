@@ -1,20 +1,25 @@
-<ng-container>
-  <section class="page-section portfolio" id="apps">
-    <div class="container">
-      <h1 class="display-5 fw-bolder mb-0 text-center" style="margin-top: 35px;"><span class="text-gradient d-inline">{{description}}</span></h1>
-      <div class="row justify-content-center">
-        <ng-container *ngFor="let skill of skills">
-          <div class="col-md-6 col-lg-3 mb-5 p-5 mt-4">
-            <!-- way to bind some attr special-->
-            <div class="portfolio-item mx-auto" data-bs-toggle="modal" [attr.data-bs-target]="skill.bsTarget" style="padding: 40px">
-              <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
-                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
-              </div>
-              <img class="img-fluid" [src]="skill.src"/>
-            </div>
-          </div>
-        </ng-container>
-      </div>
+<section class="public-apps" id="apps">
+  <div class="container public-apps__container">
+    <div class="public-apps__heading">
+      <p class="public-apps__eyebrow"><span class="public-apps__eyebrow-line" aria-hidden="true"></span>{{ eyebrow }}
+      </p>
+      <h2 class="public-apps__title"><span class="text-gradient">{{ description }}</span></h2>
+      <p class="public-apps__intro">{{ intro }}</p>
     </div>
-  </section>
-</ng-container>
+    <div class="public-apps__grid">
+      <ng-container *ngFor="let app of apps; let i = index">
+        <article class="public-app-card">
+          <button class="public-app-card__button" type="button" data-bs-toggle="modal"
+                  [attr.data-bs-target]="app.bsTarget" [attr.aria-label]="openDetailsLabel + ' ' + app.title">
+            <span class="public-app-card__number">0{{ i + 1 }}</span>
+            <span class="public-app-card__image-wrap"><img class="public-app-card__image" [src]="app.src"
+                                                           [alt]="app.title + ' application icon'"/></span>
+            <span class="public-app-card__content"><span class="public-app-card__title">{{ app.title }}</span><span
+              class="public-app-card__action">{{ viewProjectLabel }} <svg viewBox="0 0 24 24" aria-hidden="true"><path
+              d="M5 12h13m-5-5 5 5-5 5"/></svg></span></span>
+          </button>
+        </article>
+      </ng-container>
+    </div>
+  </div>
+</section>
