@@ -442,18 +442,26 @@ export class DetailsComponent {
         href:'http://www.thitikorn-nupan.com/app/ecommerce/',
         label : '"www.thitikorn-nupan.com/app/ecommerce/"',
         imagesDemo: [
-          'assets/images/pfs-e1.jpeg',
-          'assets/images/pfs-e2.jpeg',
-          'assets/images/pfs-e3.jpeg',
-          'assets/images/pfs-e4.jpeg',
-          'assets/images/pfs-e5.jpeg',
-          'assets/images/pfs-e6.jpeg',
-          'assets/images/pfs-e7.jpeg',
-          'assets/images/pfs-e8.jpeg',
-          'assets/images/pfs-e9.jpeg',
-          'assets/images/pfs-e10.jpeg',
-          'assets/images/pfs-e11.jpeg',
-          'assets/images/pfs-e12.jpeg',
+          // Storefront: catalog, category search, Thai / English, and product variants.
+          'assets/images/perfumes-shop-v2/02-product-catalog.jpg',
+          'assets/images/perfumes-shop-v2/15-search-category-english.jpg',
+          'assets/images/perfumes-shop-v2/03-product-detail-reviews.jpg',
+          'assets/images/perfumes-shop-v2/16-product-size-selection.jpg',
+          // Customer: cart quantities, checkout, payment options, and order tracking.
+          'assets/images/perfumes-shop-v2/04-shopping-cart.jpg',
+          'assets/images/perfumes-shop-v2/05-checkout-promptpay.jpg',
+          'assets/images/perfumes-shop-v2/06-payment-methods.jpg',
+          'assets/images/perfumes-shop-v2/07-customer-orders.jpg',
+          // Admin: product editing, per-SKU pricing / stock, and categories.
+          'assets/images/perfumes-shop-v2/08-admin-product-inventory.jpg',
+          'assets/images/perfumes-shop-v2/09-admin-product-variants.jpg',
+          'assets/images/perfumes-shop-v2/14-admin-sku-pricing-stock.jpg',
+          'assets/images/perfumes-shop-v2/10-admin-categories.jpg',
+          // Admin: sales totals, PDF / Excel report preview, and member order history.
+          'assets/images/perfumes-shop-v2/11-admin-sales-orders.jpg',
+          'assets/images/perfumes-shop-v2/12-sales-report-export.jpg',
+          'assets/images/perfumes-shop-v2/13-admin-member-orders.jpg',
+          'assets/images/perfumes-shop-v2/01-login.jpg',
         ]
       },
       {
