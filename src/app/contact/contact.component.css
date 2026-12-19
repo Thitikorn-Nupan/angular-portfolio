@@ -128,6 +128,142 @@
   text-align: center;
 }
 
+.resume-access-backdrop {
+  position: fixed;
+  z-index: 1060;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(7, 7, 9, .78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.resume-access-dialog {
+  position: relative;
+  width: min(100%, 25rem);
+  padding: 2.25rem 2rem 1.75rem;
+  border: 1px solid rgba(233, 168, 50, .34);
+  border-radius: 1.25rem;
+  color: #f8f9fa;
+  background: radial-gradient(ellipse at top, rgba(233, 168, 50, .1), transparent 55%), #1c1c20;
+  box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .035) inset;
+  text-align: center;
+  animation: resume-access-enter .22s ease-out both;
+}
+
+.resume-access-dialog__close {
+  position: absolute;
+  top: .85rem;
+  right: .85rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 50%;
+  color: rgba(248, 249, 250, .7);
+  background: rgba(255, 255, 255, .035);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.resume-access-dialog__close:hover,
+.resume-access-dialog__close:focus-visible { border-color: #e9a832; color: #e9a832; }
+
+.resume-access-dialog__icon {
+  display: grid;
+  width: 3.4rem;
+  height: 3.4rem;
+  place-items: center;
+  margin: 0 auto 1rem;
+  border: 1px solid rgba(233, 168, 50, .3);
+  border-radius: 1rem;
+  color: #e9a832;
+  background: rgba(233, 168, 50, .09);
+  box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .22);
+}
+
+.resume-access-dialog__icon svg { width: 1.65rem; height: 1.65rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65; }
+
+.resume-access-dialog__eyebrow {
+  margin: 0 0 .45rem;
+  color: #e9a832;
+  font-size: .67rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.resume-access-dialog h2 { margin: 0; color: #fff; font-size: 1.45rem; font-weight: 750; letter-spacing: -.025em; }
+.resume-access-dialog__description { max-width: 20rem; margin: .65rem auto 1.4rem; color: rgba(248, 249, 250, .65); font-size: .88rem; line-height: 1.6; }
+.resume-access-dialog__form { display: flex; flex-direction: column; align-items: stretch; }
+.resume-access-dialog__form label { margin-bottom: .55rem; color: rgba(248, 249, 250, .82); font-size: .78rem; font-weight: 650; text-align: left; }
+
+.resume-access-dialog__form input {
+  width: 100%;
+  height: 3.65rem;
+  padding: .55rem 1rem;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: .8rem;
+  outline: none;
+  color: #f8f9fa;
+  background: rgba(7, 7, 9, .38);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: .9em;
+  text-align: center;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.resume-access-dialog__form input::placeholder { color: rgba(233, 168, 50, .38); letter-spacing: .72em; }
+.resume-access-dialog__form input:focus { border-color: #e9a832; box-shadow: 0 0 0 3px rgba(233, 168, 50, .13); }
+.resume-access-dialog__form input[aria-invalid="true"] { border-color: #ed7777; }
+
+.resume-access-dialog__error { min-height: 1.25rem; margin: .4rem 0 .6rem; color: #ff9b9b; font-size: .76rem; text-align: left; }
+
+.resume-access-dialog__submit {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  border: 1px solid #e9a832;
+  border-radius: .7rem;
+  color: #171717;
+  background: #e9a832;
+  font-size: .88rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease, opacity .18s ease;
+}
+
+.resume-access-dialog__submit svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.resume-access-dialog__submit:hover:not(:disabled) { background: #ffc447; transform: translateY(-1px); }
+.resume-access-dialog__submit:disabled { cursor: not-allowed; opacity: .45; }
+
+.resume-access-dialog__cancel {
+  align-self: center;
+  margin-top: .8rem;
+  padding: .35rem .75rem;
+  border: 0;
+  color: rgba(248, 249, 250, .58);
+  background: transparent;
+  font-size: .78rem;
+  cursor: pointer;
+}
+
+.resume-access-dialog__cancel:hover,
+.resume-access-dialog__cancel:focus-visible { color: #e9a832; }
+
+@keyframes resume-access-enter {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 .resume-modal {
   position: fixed;
   z-index: 1055;
@@ -298,6 +434,9 @@
     font-size: .85rem;
   }
 
+  .resume-access-backdrop { padding: 1rem; }
+  .resume-access-dialog { padding: 2rem 1.35rem 1.4rem; border-radius: 1.1rem; }
+
   .resume-modal {
     padding: 0;
   }
@@ -334,4 +473,8 @@
     flex: 1;
     text-align: center;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-access-dialog { animation: none; }
 }
