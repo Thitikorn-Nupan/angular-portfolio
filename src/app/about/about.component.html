@@ -1,49 +1,104 @@
 <section class="portfolio-journey" id="about">
   <div class="container portfolio-journey__container">
-    <div class="portfolio-journey__heading">
+    <header class="portfolio-journey__heading">
       <p class="portfolio-journey__eyebrow">
         <span class="portfolio-journey__eyebrow-line" aria-hidden="true"></span>
         {{ eyebrow }}
+        <span class="portfolio-journey__eyebrow-line" aria-hidden="true"></span>
       </p>
       <h2 class="portfolio-journey__title">{{ description }}</h2>
-      <p class="portfolio-journey__intro">
-        {{ intro }}
-      </p>
-    </div>
+      <p class="portfolio-journey__intro">{{ intro }}</p>
+    </header>
 
-    <div class="portfolio-journey__timeline">
-      <ng-container *ngFor="let graduation of graduations; let i = index">
-        <article class="portfolio-journey__card">
-          <div class="portfolio-journey__marker" aria-hidden="true">
-            <span>{{ i + 1 }}</span>
-          </div>
-
-          <div class="portfolio-journey__card-content">
-            <div class="portfolio-journey__card-meta">
-              <span class="portfolio-journey__period">{{ graduation.timeline }}</span>
-              <span class="portfolio-journey__location">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
-                  <circle cx="12" cy="10" r="2.5"/>
-                </svg>
-                {{ graduation.shortAddressWork }}
-              </span>
+    <div class="portfolio-journey__columns">
+      <section class="portfolio-journey__group" aria-labelledby="journey-work-heading">
+        <h3 class="portfolio-journey__group-title" id="journey-work-heading">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg>
+          {{ workExperienceLabel }}
+        </h3>
+        <article class="portfolio-journey__card portfolio-journey__card--current">
+          <header class="portfolio-journey__card-header">
+            <div class="portfolio-journey__card-heading">
+              <h4>Software Development Intern</h4>
+              <p class="portfolio-journey__organization">G-Able</p>
             </div>
-
-            <h3>{{ graduation.major }}</h3>
-            <p class="portfolio-journey__school">{{ graduation.nameWork }}</p>
-            <p class="portfolio-journey__description">{{ graduation.description }}</p>
-
-            <a *ngIf="i === 1" class="portfolio-journey__link" href="https://github.com/thitikorn-nupan" target="_blank"
-               rel="noopener noreferrer">
-              View my public projects
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7m-8 0h8v8"/>
-              </svg>
-            </a>
+            <span class="portfolio-journey__period">Mar – Nov 2025</span>
+            <img class="portfolio-journey__logo portfolio-journey__logo--dark"
+                 src="assets/images/g-able-logo.png" alt="G-Able logo" loading="lazy" />
+          </header>
+          <p class="portfolio-journey__location">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Bangkok, Thailand
+          </p>
+          <ul class="portfolio-journey__highlights">
+            <li>Maintained an insurance web application built with Spring Boot, Angular, and SQL Server.</li>
+            <li>Added features from Figma designs and fixed validation and interface issues.</li>
+            <li>Managed code changes and team collaboration using Git.</li>
+          </ul>
+          <div class="portfolio-journey__tags" aria-label="Technologies used">
+            <span>Spring Boot</span><span>Angular</span><span>SQL Server</span><span>Git</span>
           </div>
         </article>
-      </ng-container>
+        <article class="portfolio-journey__card portfolio-journey__card--current mt-3">
+          <header class="portfolio-journey__card-header">
+            <div class="portfolio-journey__card-heading">
+              <h4>Software Development</h4>
+              <p class="portfolio-journey__organization">Mediplex Thailand</p>
+
+            </div>
+            <span class="portfolio-journey__period">Sep 2026 – Present</span>
+            <img class="portfolio-journey__logo" src="assets/images/current-company-logo.png"
+                 alt="Company logo" loading="lazy" />
+          </header>
+          <p class="portfolio-journey__location">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Bang Phli, Samut Prakan
+          </p>
+          <ul class="portfolio-journey__highlights">
+            <li>Developed and maintained ERP applications for a medical equipment company.</li>
+            <li>Built customer and partner applications, including a news app and a partner sales management app.</li>
+            <li>Designed and developed user interfaces from customer requirements, then tested systems before delivery.</li>
+            <li>Used Git to manage source code repositories and track changes.</li>
+          </ul>
+          <div class="portfolio-journey__tags" aria-label="Technologies used">
+            <span>Spring Boot</span><span>Node.js</span><span>Vue.js</span>
+            <span>Flutter</span><span>React</span><span>Git</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="portfolio-journey__group" aria-labelledby="journey-education-heading">
+        <h3 class="portfolio-journey__group-title" id="journey-education-heading">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5m4-2v6"/></svg>
+          {{ educationLabel }}
+        </h3>
+        <div class="portfolio-journey__education-list">
+          <article class="portfolio-journey__card" *ngFor="let education of educations">
+            <header class="portfolio-journey__card-header">
+              <div class="portfolio-journey__card-heading">
+                <h4>{{ education.major }}</h4>
+                <p class="portfolio-journey__organization">{{ education.nameWork }}</p>
+              </div>
+              <span class="portfolio-journey__period">{{ education.timeline }}</span>
+              <img class="portfolio-journey__logo" [src]="education.logo"
+                   [alt]="education.nameWork + ' logo'" loading="lazy" />
+            </header>
+            <p class="portfolio-journey__location">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              {{ education.shortAddressWork }}
+            </p>
+            <p class="portfolio-journey__description">{{ education.description }}</p>
+            <a *ngIf="education.projectsLink" class="portfolio-journey__link"
+               href="https://github.com/thitikorn-nupan" target="_blank" rel="noopener noreferrer">
+              {{ projectsLabel }}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m-8 0h8v8"/></svg>
+            </a>
+            <div class="portfolio-journey__tags" aria-label="Topics studied">
+              <span *ngFor="let tag of education.tags">{{ tag }}</span>
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
   </div>
 </section>

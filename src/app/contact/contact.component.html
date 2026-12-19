@@ -1,21 +1,18 @@
-<section id="contact" class="contact-section">
+<footer id="contact" class="contact-section">
   <div class="container contact-section__container">
     <div class="contact-section__content">
       <p class="contact-section__eyebrow">{{ eyebrow }}</p>
-      <p class="contact-section__intro contact-section__intro--translated" style="display: block;">{{ intro }}</p>
       <h2 class="contact-section__title"><span class="text-gradient">{{ description }}</span></h2>
-      <p class="contact-section__intro">ติดตามผลงาน ติดต่อพูดคุย หรือดาวน์โหลดเรซูเม่ของผมได้จากช่องทางด้านล่าง</p>
+      <p class="contact-section__intro">{{ intro }}</p>
       <div class="contact-links" role="list">
         <ng-container *ngFor="let aLink of aLinks">
-          <button *ngIf="aLink.type === 'resume'; else externalLink" class="contact-link contact-link--button"
+          <button *ngIf="aLink.type === 'resume'; else externalLink" class="contact-link contact-link--button contact-link--resume"
                   type="button" (click)="openResumePreview()" [attr.aria-label]="'Preview ' + aLink.label"
                   role="listitem">
             <span class="contact-link__icon">
-              <svg *ngIf="aLink.icon === 'file'" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor"
-                      stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M14 2v6h6M8 13h8M8 17h6" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round"/>
+              <svg *ngIf="aLink.icon === 'eye'" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/>
               </svg>
               <svg *ngIf="aLink.icon === 'facebook'" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M14 8h3V4h-3c-3.1 0-5 1.9-5 5v3H6v4h3v4h4v-4h3l1-4h-4V9c0-.7.3-1 1-1z" fill="currentColor"/>
@@ -52,13 +49,17 @@
                 </svg>
               </span>
               <span class="contact-link__label">{{ aLink.label }}</span>
+              <svg class="contact-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7m-8 0h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </a>
           </ng-template>
         </ng-container>
       </div>
     </div>
+    <div class="contact-section__copyright">© {{ currentYear }} Thitikorn Nupan</div>
   </div>
-</section>
+</footer>
 
 <div *ngIf="isResumePreviewOpen" class="resume-modal" role="dialog" aria-modal="true"
      aria-labelledby="resume-preview-title" (click)="closeResumePreview()">

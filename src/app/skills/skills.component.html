@@ -5,16 +5,22 @@
       <h2 class="skills__title"><span class="text-gradient">{{ description }}</span></h2>
       <p class="skills__intro">{{ intro }}</p>
     </div>
+    <div class="skills__filters" role="group" [attr.aria-label]="filterAriaLabel">
+      <button class="skills__filter" type="button" *ngFor="let filter of filters"
+              [class.is-active]="selectedCategory === filter.value"
+              [attr.aria-pressed]="selectedCategory === filter.value"
+              (click)="selectedCategory = filter.value">{{ filter.label }}</button>
+    </div>
     <div class="skills__grid" role="list" [attr.aria-label]="skillAriaLabel">
-      <article class="skill-card" role="listitem" *ngFor="let skill of skills; let i = index">
+      <article class="skill-card" role="listitem" *ngFor="let skill of filteredSkills">
         <button class="skill-card__button" type="button" data-bs-toggle="modal" [attr.data-bs-target]="skill.bsTarget"
                 [attr.aria-label]="'View details for ' + skill.title">
-          <span class="skill-card__number">{{ (i + 1).toString().padStart(2, '0') }}</span>
           <span class="skill-card__image-wrap"><img class="skill-card__image" [src]="skill.src"
                                                     [alt]="skill.title + ' logo'"/></span>
-          <span class="skill-card__footer"><span class="skill-card__title">{{ skill.title }}</span><span
-            class="skill-card__action" aria-hidden="true">{{ viewDetailsLabel }}
-            <svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></span></span>
+          <span class="skill-card__title">{{ skill.title }}</span>
+          <span class="skill-card__category">{{ categoryLabel(skill.category) }}</span>
+          <span class="skill-card__action" aria-hidden="true">{{ viewDetailsLabel }}
+            <svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></span>
         </button>
       </article>
     </div>

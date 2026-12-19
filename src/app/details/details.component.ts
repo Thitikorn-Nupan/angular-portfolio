@@ -18,6 +18,7 @@ export class DetailsComponent {
     imagesDemo? : string[] ,
     activeImageIndex? : number,
     isImageLoading? : boolean,
+    isImageExpanded? : boolean,
     imageLoadComplete? : boolean,
     imageMinimumDelayPassed? : boolean,
     extraHref? : {
@@ -45,12 +46,12 @@ export class DetailsComponent {
         `,
         experiences : `
                     [
-                    "Build rest api for crud many database" , 
-                    "Build rest api for crud many relations table of database (One to Many , ...)" , 
-                    "Build rest api for crud and work with spring security & jwt" , 
-                    "Build rest api for crud and work with spring clouds (Eureka server, Gitbackend)" , 
-                    "Build wep applications work with rest api" , 
-                    "Build rest api for crud and work with mobile application (Android app)"
+                    "Build web services to create, view, update, and delete database records" , 
+                    "Connect related data, such as customers and orders, and retrieve it together" , 
+                    "Protect accounts and control who can access each feature" , 
+                    "Connect services so larger applications can work together" , 
+                    "Build websites that get and display information from a web service" , 
+                    "Connect Android apps to online services"
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=spring-boot',
@@ -72,10 +73,10 @@ export class DetailsComponent {
         `,
         experiences : `
                     [
-                    "Build many mobile apps for learning about components" , 
-                    "Build many mobile apps work with rest api" , 
-                    "Build mobile apps work with rest api for crud mysql" , 
-                    "Build mobile app work for crud sqlite" 
+                    "Build Android app screens and connect them to online services" , 
+                    "Create mobile apps that send and receive information online" , 
+                    "Create mobile apps that save and update information in a database" , 
+                    "Build mobile apps that save information directly on the device" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=android',
@@ -102,10 +103,10 @@ export class DetailsComponent {
         `,
         experiences : `
                     [
-                    "Build rest api for crud many database" , 
-                    "Build rest api for crud many relations table of database (One to Many , ...)" , 
-                    "Build rest api for crud and work with security & jwt" , 
-                    "Build wep applications work with rest api" 
+                    "Build web services to create, view, update, and delete database records" , 
+                    "Connect related data, such as customers and orders, and retrieve it together" , 
+                    "Protect accounts and control who can access each feature" , 
+                    "Build websites that get and display information from a web service" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=node',
@@ -183,9 +184,9 @@ export class DetailsComponent {
         `,
         experiences : `
                     [
-                    "Build rest api for crud many database" , 
-                    "Build rest api for crud many relations table of database (One to  Many , ...)" , 
-                    "Build wep applications work with rest api" 
+                    "Build web services to create, view, update, and delete database records" , 
+                    "Connect related data, such as customers and orders, and retrieve it together" , 
+                    "Build websites that get and display information from a web service" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=typescript',
@@ -210,9 +211,9 @@ export class DetailsComponent {
         `,
         experiences : `
                     [
-                    "Build rest api for crud many database" , 
-                    "Build rest api for crud many relations table of database (One to  Many , ...)" , 
-                    "Build wep applications work with rest api" 
+                    "Build web services to create, view, update, and delete database records" , 
+                    "Connect related data, such as customers and orders, and retrieve it together" , 
+                    "Build websites that get and display information from a web service" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=javascript',
@@ -236,10 +237,10 @@ export class DetailsComponent {
         `,
         experiences : `
                     [
-                    "Build rest api for crud many database" , 
-                    "Build rest api for crud many relations table of database (One to Many , ...)" , 
-                    "Build rest api for mobile applications" , 
-                    "Build wep applications work with rest api" 
+                    "Build web services to create, view, update, and delete database records" , 
+                    "Connect related data, such as customers and orders, and retrieve it together" , 
+                    "Connect mobile apps to online services" , 
+                    "Build websites that get and display information from a web service" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=java',
@@ -262,10 +263,10 @@ export class DetailsComponent {
         `,
         experiences : `
                     [
-                    "Build rest api for crud many database" , 
-                    "Build rest api for crud many relations table of database (One to Many , ...)" , 
-                    "Build rest api for mobile applications" , 
-                    "Build wep applications work with rest api" 
+                    "Build web services to create, view, update, and delete database records" , 
+                    "Connect related data, such as customers and orders, and retrieve it together" , 
+                    "Connect mobile apps to online services" , 
+                    "Build websites that get and display information from a web service" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=kotlin',
@@ -288,9 +289,9 @@ export class DetailsComponent {
         `,
         experiences : `
                     [
-                    "Build many sql relations (One to One , One to Many , ...)" , 
-                    "Build many sql statement for fix some business problems" , 
-                    "Build many sql work with many programing languages" 
+                    "Connect related information, such as customers and their orders" , 
+                    "Find and summarize information to answer everyday business questions" , 
+                    "Use databases with applications written in different languages" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=mysql',
@@ -313,9 +314,9 @@ export class DetailsComponent {
         `,
         experiences : `
                     [
-                    "Build many sql relations (One to One , One to Many , ...)" , 
-                    "Build many sql statement for fix some business problems" , 
-                    "Build many sql work with many programing languages" 
+                    "Connect related information, such as customers and their orders" , 
+                    "Find and summarize information to answer everyday business questions" , 
+                    "Use databases with applications written in different languages" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=mysql',
@@ -336,8 +337,8 @@ export class DetailsComponent {
         `,
         experiences : `
                     [
-                    "Build many sql relations (One to One , One to Many , ...)" , 
-                    "Build many sql work with many programing languages" 
+                    "Connect related information, such as customers and their orders" , 
+                    "Use databases with applications written in different languages" 
                     ]
         `,
         href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=mysql',
@@ -654,6 +655,45 @@ export class DetailsComponent {
     return Array(length).fill(0) // This will create [0, 0, 0, 0, 0],
   }
 
+  protected getPlainSummary(index: number): string {
+    const summaries = [
+      'Tools for building secure web services and connecting applications to databases and mobile apps.',
+      'Tools and concepts I use to build Android apps and connect them to online services.',
+      'A JavaScript and TypeScript toolkit for building web services and working with data.',
+      'Tools for building interactive websites, forms, and web applications.',
+      'Tools for creating interactive websites from reusable interface pieces.',
+      'A safer way to write JavaScript that helps catch mistakes while building an app.',
+      'The programming language behind many interactive websites and web services.',
+      'A general-purpose language I use for web services and Android development.',
+      'A language I use to build Android apps and server-side features.',
+      'Tools for storing, finding, and managing information in a database.',
+      'Tools for storing, finding, and managing information in a database.',
+      'Tools for storing and querying information used by an application.',
+      'Tools for tracking code changes, collaborating, and safely combining work.',
+      'Tools for packaging an app so it can run consistently across computers.',
+      'Command-line tools for managing files, apps, and servers.',
+      'An online perfume store with product browsing, checkout, orders, and store management.',
+      'A book review app where readers can browse and share reviews.',
+      'A maintenance app for recording and managing service work.',
+      'A sample web service with API documentation and a working example.',
+      'A hosted code workspace for sharing changes and collaborating with a team.',
+      'A tool for automating software build and deployment steps.',
+      'A project planning tool teams use to organize and track work.'
+    ];
+    return summaries[index] ?? 'A closer look at the tools and work behind this profile.';
+  }
+
+  protected getSkillLogo(index: number): string {
+    const logos = [
+      'spring-boot-ic.png', 'android-studio-ic.png', 'node-js-ic.png', 'ng-ic.png',
+      'react-ic.png', 'ts-ic.png', 'js-ic.png', 'java-ic.png', 'kotlin-ic.png',
+      'sql-server-ic.png', 'mysql-ic.png', 'postgresql-ic.png', 'git-ic.png',
+      'dk-ic.png', 'ln-ic.png', 'perfume-shop-app-ic.png', 'review-books-app-ic.png',
+      'maintenance-app-ic.png', 'rest-app-ic.png', 'gitlab-ic.png', 'jenkins-ic.png', 'jira-ic.png'
+    ];
+    return `assets/images/${logos[index] ?? 'me.png'}`;
+  }
+
   protected getActiveImageIndex(detail: { imagesDemo?: string[], activeImageIndex?: number }): number {
     return detail.activeImageIndex ?? 0;
   }
@@ -670,6 +710,15 @@ export class DetailsComponent {
     if (!detail.imagesDemo?.length || detail.isImageLoading) return;
     this.startImageLoading(detail);
     detail.activeImageIndex = (this.getActiveImageIndex(detail) + 1) % detail.imagesDemo.length;
+  }
+
+  protected selectImage(detail: { imagesDemo?: string[], activeImageIndex?: number, isImageLoading?: boolean }, index: number): void {
+    if (!detail.imagesDemo || detail.isImageLoading || index < 0 || index >= detail.imagesDemo.length) return;
+    detail.activeImageIndex = index;
+  }
+
+  protected toggleImageExpanded(detail: { isImageExpanded?: boolean }): void {
+    detail.isImageExpanded = !detail.isImageExpanded;
   }
 
   private startImageLoading(detail: {

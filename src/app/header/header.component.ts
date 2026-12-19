@@ -9,6 +9,15 @@ import {LanguageService} from '../language.service';
 export class HeaderComponent {
   protected readonly image = 'assets/images/me.png';
 
+  protected readonly technologies = [
+    {name: 'Spring Boot', icon: 'assets/images/spring-boot-ic.png'},
+    {name: 'Node.js', icon: 'assets/images/node-js-ic.png'},
+    {name: 'React', icon: 'assets/images/react-ic.png'},
+    {name: 'Angular', icon: 'assets/images/ng-ic.png'},
+    {name: 'Kotlin', icon: 'assets/images/kotlin-ic.png'},
+    {name: 'SQL Server', icon: 'assets/images/sql-server-ic.png'}
+  ];
+
   constructor(private readonly languageService: LanguageService) {}
 
   protected get isThai(): boolean {

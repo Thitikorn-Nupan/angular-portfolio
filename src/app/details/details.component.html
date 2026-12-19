@@ -1,99 +1,117 @@
 <ng-container *ngFor="let detail of details; let i = index">
-  <div class="portfolio-modal modal fade" [id]="detail.id" tabIndex="-1" aria-labelledby="portfolioModal1"
+  <div class="portfolio-modal modal fade" [id]="detail.id" tabIndex="-1" [attr.aria-labelledby]="detail.id + '-title'"
        aria-hidden="true">
-    <div class="modal-dialog modal-xl">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header border-0">
           <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body text-center pb-5">
-          <div class="container">
-            <div class="row justify-content-center">
-              <div class="col-lg-8">
+          <div class="details-modal-content">
+            <div *ngIf="detail.imagesDemo?.length" class="app-carousel"
+                 style="margin: 20px"
+                 [attr.aria-label]="detail.header + ' screenshots'">
+              <div class="app-carousel__stage" [attr.aria-busy]="detail.isImageLoading">
+                <button *ngIf="detail.imagesDemo!.length > 1"
+                        class="app-carousel__control app-carousel__control--previous" type="button"
+                        (click)="previousImage(detail)" [disabled]="detail.isImageLoading"
+                        [attr.aria-label]="'Previous screenshot of ' + detail.header">&#8592;</button>
+                <img class="app-carousel__image" [src]="detail.imagesDemo![getActiveImageIndex(detail)]"
+                     [alt]="detail.header + ' screenshot ' + (getActiveImageIndex(detail) + 1)"
+                     [class.is-loading]="detail.isImageLoading"
+                     (load)="imageLoaded(detail)" (error)="imageLoaded(detail)"/>
+                <div *ngIf="detail.isImageLoading" class="app-carousel__loader" role="status">
+                  <span class="app-carousel__spinner" aria-hidden="true"></span>
+                  <span>Loading screenshot...</span>
+                </div>
+                <button *ngIf="detail.imagesDemo!.length > 1"
+                        class="app-carousel__control app-carousel__control--next" type="button"
+                        (click)="nextImage(detail)" [disabled]="detail.isImageLoading"
+                        [attr.aria-label]="'Next screenshot of ' + detail.header">&#8594;</button>
+                <button class="app-carousel__expand" type="button" (click)="toggleImageExpanded(detail)"
+                        [attr.aria-label]="'Enlarge screenshot of ' + detail.header">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg>
+                  <span>Enlarge</span>
+                </button>
+              </div>
+              <div class="app-carousel__meta" *ngIf="detail.imagesDemo!.length > 1">
+                <span>Screenshot {{ getActiveImageIndex(detail) + 1 }} of {{ detail.imagesDemo!.length }}</span>
+                <div class="app-carousel__dots" role="group" [attr.aria-label]="'Choose screenshot of ' + detail.header">
+                  <button *ngFor="let image of detail.imagesDemo; let imageIndex = index" type="button"
+                          [class.is-active]="imageIndex === getActiveImageIndex(detail)"
+                          [attr.aria-label]="'Show screenshot ' + (imageIndex + 1)"
+                          [attr.aria-current]="imageIndex === getActiveImageIndex(detail) ? 'true' : null"
+                          (click)="selectImage(detail, imageIndex)"></button>
+                </div>
+              </div>
+              <div *ngIf="detail.isImageExpanded" class="app-image-viewer" role="dialog" aria-modal="true"
+                   [attr.aria-label]="detail.header + ' enlarged screenshot'">
+                <div class="app-image-viewer__toolbar">
+                  <span>Screenshot {{ getActiveImageIndex(detail) + 1 }} of {{ detail.imagesDemo!.length }}</span>
+                  <button type="button" (click)="toggleImageExpanded(detail)" aria-label="Close enlarged screenshot">×</button>
+                </div>
+                <div class="app-image-viewer__stage">
+                  <button *ngIf="detail.imagesDemo!.length > 1" type="button" class="app-carousel__control app-carousel__control--previous"
+                          (click)="previousImage(detail)" aria-label="Previous screenshot">&#8592;</button>
+                  <img [src]="detail.imagesDemo![getActiveImageIndex(detail)]"
+                       [alt]="detail.header + ' screenshot ' + (getActiveImageIndex(detail) + 1)" />
+                  <button *ngIf="detail.imagesDemo!.length > 1" type="button" class="app-carousel__control app-carousel__control--next"
+                          (click)="nextImage(detail)" aria-label="Next screenshot">&#8594;</button>
+                </div>
+              </div>
+            </div>
+            <div class="details-layout">
+              <aside class="details-profile">
                 <div class="details-hero">
-                  <p class="details-hero__eyebrow">Project showcase</p>
-                  <h1 class="details-hero__title"><span class="text-gradient">{{ detail.header }}</span></h1>
+                  <p class="details-hero__eyebrow">{{ i < 15 ? 'Technology profile' : 'Project showcase' }}</p>
+                  <div class="details-profile__title-row">
+                    <h1 class="details-hero__title" [id]="detail.id + '-title'"><span class="text-gradient">{{ detail.header }}</span></h1>
+                    <img class="details-profile__logo" [src]="getSkillLogo(i)"
+                         [alt]="detail.header + ' logo'" loading="lazy" />
+                  </div>
                   <div class="details-rating" role="img"
-                       [attr.aria-label]="detail.totalStart.length + ' out of 5 stars'">
+                       [attr.aria-label]="detail.totalStart.length + ' out of 5 stars, self-assessed'">
                     <span class="details-rating__line" aria-hidden="true"></span>
                     <span class="details-rating__stars" aria-hidden="true"><span
-                      *ngFor="let start of detail.totalStart">★</span></span>
+                      *ngFor="let star of detail.totalStart">★</span></span>
                     <span class="details-rating__line" aria-hidden="true"></span>
                   </div>
-                  <!--<p class="details-hero__caption">A closer look at the tools and experience behind this project.</p>-->
+                  <p class="details-hero__summary">{{ getPlainSummary(i) }}</p>
                 </div>
-                <div *ngIf="detail.imagesDemo?.length" class="app-carousel"
-                     [attr.aria-label]="detail.header + ' screenshots'">
-                  <div class="app-carousel__stage" [attr.aria-busy]="detail.isImageLoading">
-                    <button *ngIf="detail.imagesDemo!.length > 1"
-                            class="app-carousel__control app-carousel__control--previous" type="button"
-                            (click)="previousImage(detail)"
-                            [disabled]="detail.isImageLoading"
-                            [attr.aria-label]="'Previous screenshot of ' + detail.header">&#8592;
-                    </button>
-                    <img class="app-carousel__image" [src]="detail.imagesDemo![getActiveImageIndex(detail)]"
-                         [alt]="detail.header + ' screenshot ' + (getActiveImageIndex(detail) + 1)"
-                         [class.is-loading]="detail.isImageLoading"
-                         (load)="imageLoaded(detail)" (error)="imageLoaded(detail)"/>
-                    <div *ngIf="detail.isImageLoading" class="app-carousel__loader" role="status">
-                      <span class="app-carousel__spinner" aria-hidden="true"></span>
-                      <span>Loading screenshot...</span>
-                    </div>
-                    <button *ngIf="detail.imagesDemo!.length > 1"
-                            class="app-carousel__control app-carousel__control--next" type="button"
-                            (click)="nextImage(detail)" [disabled]="detail.isImageLoading"
-                            [attr.aria-label]="'Next screenshot of ' + detail.header">
-                      &#8594;
-                    </button>
+                <section class="details-info__section details-info__section--sources" *ngIf="!detail.disableResource">
+                  <h2 class="details-info__label">Sources</h2>
+                  <div class="details-info__links">
+                    <ng-container *ngIf="!detail.extraHref">
+                      <a class="details-info__link" [href]="detail.href" target="_blank" rel="noopener noreferrer">
+                        <span>{{ getResourceLabel(detail.label) }}</span>
+                        <small>{{ getResourceUrl(detail.href) }}</small>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m-8 0h8v8"/></svg>
+                      </a>
+                    </ng-container>
+                    <ng-container *ngIf="detail.extraHref">
+                      <a class="details-info__link" [href]="detail.href" target="_blank" rel="noopener noreferrer">
+                        <span>{{ getResourceLabel(detail.label) }}</span>
+                        <small>{{ getResourceUrl(detail.href) }}</small>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m-8 0h8v8"/></svg>
+                      </a>
+                      <a class="details-info__link" [href]="detail.extraHref.href" target="_blank" rel="noopener noreferrer">
+                        <span>{{ getResourceLabel(detail.extraHref.label) }}</span>
+                        <small>{{ getResourceUrl(detail.extraHref.href) }}</small>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m-8 0h8v8"/></svg>
+                      </a>
+                    </ng-container>
                   </div>
-                  <div class="app-carousel__meta" *ngIf="detail.imagesDemo!.length > 1">
-                    <span>Screenshot {{ getActiveImageIndex(detail) + 1 }} of {{ detail.imagesDemo!.length }}</span>
-                    <span class="app-carousel__dots" aria-hidden="true"><i
-                      *ngFor="let image of detail.imagesDemo; let imageIndex = index"
-                      [class.is-active]="imageIndex === getActiveImageIndex(detail)"></i></span>
-                  </div>
-                </div>
-                <div class="details-info">
-                  <div class="details-info__row"><span class="details-info__label">Skills</span>
-                    <app-skill-badges [value]="detail.skills"></app-skill-badges>
-                  </div>
-                  <div class="details-info__row" *ngIf="(i != 15 && i != 16 && i != 17 && i != 18)">
-                    <span class="details-info__label">Experiences</span>
-                    <app-skill-badges [value]="detail.experiences"></app-skill-badges>
-                  </div>
-                  <div class="details-info__row" *ngIf="!detail.disableResource">
-                    <span class="details-info__label">Sources</span>
-                    <div class="details-info__links">
-                      <ng-container *ngIf="!detail.extraHref">
-                        <a class="details-info__link" [href]="detail.href" target="_blank"
-                           rel="noopener noreferrer">
-                          <span>{{ getResourceLabel(detail.label) }}</span>
-                          <small>{{ getResourceUrl(detail.href) }}</small>
-                          <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M7 17 17 7m-8 0h8v8"/>
-                          </svg>
-                        </a>
-                      </ng-container>
-                      <ng-container *ngIf="detail.extraHref">
-                        <a class="details-info__link" [href]="detail.href" target="_blank" rel="noopener noreferrer">
-                          <span>{{ getResourceLabel(detail.label) }}</span>
-                          <small>{{ getResourceUrl(detail.href) }}</small>
-                          <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M7 17 17 7m-8 0h8v8"/>
-                          </svg>
-                        </a>
-                        <a class="details-info__link" [href]="detail.extraHref.href" target="_blank"
-                           rel="noopener noreferrer">
-                          <span>{{ getResourceLabel(detail.extraHref.label) }}</span>
-                          <small>{{ getResourceUrl(detail.extraHref.href) }}</small>
-                          <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M7 17 17 7m-8 0h8v8"/>
-                          </svg>
-                        </a>
-                      </ng-container>
-                    </div>
-                  </div>
-                </div>
+                </section>
+              </aside>
+              <div class="details-content">
+                <section class="details-info__section">
+                  <h2 class="details-info__label">Key skills &amp; tools</h2>
+                  <app-skill-badges kind="skills" [value]="detail.skills"></app-skill-badges>
+                </section>
+                <section class="details-info__section" *ngIf="(i != 15 && i != 16 && i != 17 && i != 18)">
+                  <h2 class="details-info__label">What I can build</h2>
+                  <app-skill-badges kind="experience" [value]="detail.experiences"></app-skill-badges>
+                </section>
               </div>
             </div>
           </div>

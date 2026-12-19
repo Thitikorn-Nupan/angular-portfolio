@@ -1,5 +1,7 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, ViewChild} from '@angular/core';
 import {LanguageService} from '../language.service';
+import {ResumePreviewService} from '../resume-preview.service';
+import {Subscription} from 'rxjs';
 
 @Component({
   selector: 'app-contact',
@@ -8,6 +10,7 @@ import {LanguageService} from '../language.service';
 })
 export class ContactComponent implements AfterViewInit, OnDestroy {
   @ViewChild('pdfPages') private pdfPages?: ElementRef<HTMLDivElement>;
+  protected readonly currentYear = new Date().getFullYear();
   protected get description(): string {
     return this.languageService.language === 'th' ? '\u0e0a\u0e48\u0e2d\u0e07\u0e17\u0e32\u0e07\u0e01\u0e32\u0e23\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d\u0e41\u0e25\u0e30\u0e40\u0e23\u0e0b\u0e39\u0e40\u0e21\u0e48' : 'AROUND THE WEB & RESUME';
   }
@@ -27,6 +30,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
   protected pdfError = '';
   protected pdfZoom = 1;
   private renderId = 0;
+  private readonly resumePreviewSubscription: Subscription;
   protected readonly aLinks: {
     href: string,
     label: string,
@@ -34,12 +38,14 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
     type?: string
   }[]
 
-  constructor(private readonly languageService: LanguageService) {
+  constructor(private readonly languageService: LanguageService,
+              resumePreviewService: ResumePreviewService) {
+    this.resumePreviewSubscription = resumePreviewService.openRequests$.subscribe(() => this.openResumePreview());
     this.aLinks = [
       {href: 'https://www.facebook.com/thitikornnupan.th', label: 'Facebook', icon: 'facebook'},
       {href: 'https://www.linkedin.com/in/thitikorn-nupan/', label: 'LinkedIn', icon: 'linkedin'},
       {href: 'https://github.com/thitikorn-nupan', label: 'GitHub', icon: 'github'},
-      {href: this.resumeUrl, label: 'Resume', icon: 'file', type: 'resume'},
+      {href: this.resumeUrl, label: 'Preview Resume', icon: 'eye', type: 'resume'},
     ]
   }
 
@@ -79,6 +85,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.renderId++;
+    this.resumePreviewSubscription.unsubscribe();
   }
 
   private async renderPdf(): Promise<void> {

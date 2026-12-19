@@ -1,43 +1,58 @@
-<nav class="navbar navbar-expand-lg portfolio-navbar" aria-label="Main navigation">
-  <div class="container portfolio-navbar__container">
-    <a class="navbar-brand portfolio-navbar__brand" [href]="aLinks[0].href">
-      <svg class="portfolio-navbar__icon" viewBox="0 0 24 24" aria-hidden="true">
+<header class="portfolio-navbar">
+  <nav class="portfolio-navbar__bar container" aria-label="Main navigation">
+    <a class="portfolio-navbar__brand" [href]="aLinks[0].href" (click)="setActive('#skills')">
+      <svg class="portfolio-navbar__home" viewBox="0 0 24 24" aria-hidden="true">
         <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z" />
       </svg>
-      {{ aLinks[0].text }}
+      <span>{{ aLinks[0].text }}</span>
     </a>
-    <div class="portfolio-navbar__controls">
+
+    <ul class="portfolio-navbar__links" aria-label="Portfolio sections">
+      <li *ngFor="let link of menuLinks; let i = index" >
+        <a class="portfolio-navbar__link"
+           *ngIf="i !== 0"
+           [href]="link.href"
+           (click)="setActive(link.href)"
+           [class.is-active]="activeHref === link.href" [attr.aria-current]="activeHref === link.href ? 'location' : null">
+          <ng-container *ngTemplateOutlet="navIcon; context: {$implicit: link}"></ng-container>
+          <span>{{ link.text }}</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="portfolio-navbar__actions">
       <button class="portfolio-navbar__language" type="button" (click)="switchLanguage()"
               [disabled]="isLanguageSwitching" [attr.aria-label]="languageAriaLabel">
         <span [class.is-active]="language === 'th'">TH</span><span aria-hidden="true">/</span><span [class.is-active]="language === 'en'">EN</span>
       </button>
-      <button class="navbar-toggler portfolio-navbar__toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-            aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+      <button class="portfolio-navbar__resume" type="button" (click)="openResumePreview()" [attr.aria-label]="resumeAriaLabel">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6M8 13h8M8 17h6" />
+        </svg>
+        <span>{{ resumeLabel }}</span>
       </button>
     </div>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ms-auto portfolio-navbar__links">
-        <ng-container *ngFor="let aLink of menuLinks; let index = index">
-          <ng-container *ngIf="index > 0">
-            <li class="nav-item">
-              <a class="nav-link portfolio-navbar__link" [href]="aLink.href">
-                <svg class="portfolio-navbar__icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path *ngIf="aLink.icon === 'skills'" d="m12 3 1.6 5.1L19 10l-5.4 1.9L12 17l-1.6-5.1L5 10l5.4-1.9L12 3Zm6.5 11 0.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
-                  <path *ngIf="aLink.icon === 'graduation'" d="m3 9 9-4 9 4-9 4-9-4Zm3 2.2v4.1c0 1.7 2.7 3.2 6 3.2s6-1.5 6-3.2v-4.1l-6 2.7-6-2.7Z" />
-                  <path *ngIf="aLink.icon === 'apps'" d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z" />
-                  <path *ngIf="aLink.icon === 'contact'" d="M3 5h18v14H3V5Zm2 2v.5l7 4.4 7-4.4V7l-7 4.4L5 7Z" />
-                </svg>
-                <span>{{ aLink.text }}</span>
-              </a>
-            </li>
-          </ng-container>
-        </ng-container>
-      </ul>
-    </div>
-  </div>
+  </nav>
+</header>
+
+<nav class="portfolio-mobile-tabs" aria-label="Mobile navigation">
+  <a *ngFor="let link of menuLinks ;" class="portfolio-mobile-tabs__link"
+     [href]="link.href" (click)="setActive(link.href)" [class.is-active]="activeHref === link.href"
+     [attr.aria-current]="activeHref === link.href ? 'location' : null">
+    <ng-container *ngTemplateOutlet="navIcon; context: {$implicit: link}"></ng-container>
+    <span>{{ link.text }}</span>
+  </a>
 </nav>
+
+<ng-template #navIcon let-link>
+  <svg class="portfolio-navbar__icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path *ngIf="link.icon === 'skills'" d="m12 3 1.6 5.1L19 10l-5.4 1.9L12 17l-1.6-5.1L5 10l5.4-1.9L12 3Zm6.5 11 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
+    <path *ngIf="link.icon === 'graduation'" d="m3 9 9-4 9 4-9 4-9-4Zm3 2.2v4.1c0 1.7 2.7 3.2 6 3.2s6-1.5 6-3.2v-4.1l-6 2.7-6-2.7Z" />
+    <path *ngIf="link.icon === 'apps'" d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z" />
+    <path *ngIf="link.icon === 'contact'" d="M3 5h18v14H3V5Zm2 2v.5l7 4.4 7-4.4V7l-7 4.4L5 7Z" />
+  </svg>
+</ng-template>
 
 <div *ngIf="isLanguageSwitching" class="language-switch-overlay" role="status" aria-live="polite">
   <div class="language-switch-overlay__popup">

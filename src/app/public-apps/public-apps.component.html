@@ -7,16 +7,16 @@
       <p class="public-apps__intro">{{ intro }}</p>
     </div>
     <div class="public-apps__grid">
-      <ng-container *ngFor="let app of apps; let i = index">
+      <ng-container *ngFor="let app of apps">
         <article class="public-app-card">
           <button class="public-app-card__button" type="button" data-bs-toggle="modal"
                   [attr.data-bs-target]="app.bsTarget" [attr.aria-label]="openDetailsLabel + ' ' + app.title">
-            <span class="public-app-card__number">0{{ i + 1 }}</span>
             <span class="public-app-card__image-wrap"><img class="public-app-card__image" [src]="app.src"
                                                            [alt]="app.title + ' application icon'"/></span>
-            <span class="public-app-card__content"><span class="public-app-card__title">{{ app.title }}</span><span
-              class="public-app-card__action">{{ viewProjectLabel }} <svg viewBox="0 0 24 24" aria-hidden="true"><path
-              d="M5 12h13m-5-5 5 5-5 5"/></svg></span></span>
+            <span class="public-app-card__title">{{ app.title }}</span>
+            <span class="public-app-card__category">{{ categoryLabel(app.category) }}</span>
+            <span class="public-app-card__action">{{ viewProjectLabel }} <svg viewBox="0 0 24 24" aria-hidden="true"><path
+              d="M5 12h13m-5-5 5 5-5 5"/></svg></span>
           </button>
         </article>
       </ng-container>
