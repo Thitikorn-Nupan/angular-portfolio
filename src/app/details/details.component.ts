@@ -656,6 +656,63 @@ export class DetailsComponent {
         href:'',
         label : '',
         disableResource:true
+      },
+      {
+        id : 'portfolioModal23',
+        header :'Strapi',
+        totalStart : this.getArrayNumber(4),
+        skills : `  [
+                    "Content Modeling (Collection & Single Types , Components , Dynamic Zones)" , 
+                    "REST API (documentId , populate , Filters , Pagination)" , 
+                    "Relations (Linking existing records)" , 
+                    "Request Pipeline (Routes , Policies , Middlewares)" , 
+                    "Controllers & Services (Reusable business logic)" , 
+                    "Document Service API (CRUD , Draft & Publish , Locales)" , 
+                    "Auth & Security (Roles & Permissions , API Tokens , Secrets)" , 
+                    "Database (MySQL , MariaDB , PostgreSQL , SQLite)" , 
+                    "Media Storage (Local , S3 , Cloudinary)" , 
+                    "Build & Deploy (develop , build , start , transfer)"
+                    ]
+        `,
+        experiences : `
+                    [
+                    "Build web services with an admin panel for managing content" , 
+                    "Control what each role can see and do" , 
+                    "Add custom business rules on top of ready-made APIs" , 
+                    "Connect websites and mobile apps to the same web service"
+                    ]
+        `,
+        href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=strapi',
+        label : '"https://github.com/thitikorn-nupan"',
+      },
+      {
+        id : 'portfolioModal24',
+        header :'Vue.js',
+        totalStart : this.getArrayNumber(4),
+        skills : `  [
+                    "Composition API (script setup , ref , reactive)" , 
+                    "Computed & Watchers (computed , watch , watchEffect)" , 
+                    "Template Syntax (v-if , v-for , v-bind , v-on , v-model)" , 
+                    "Components (Props , Emits , Slots)" , 
+                    "Lifecycle Hooks (onMounted , onUnmounted , ...)" , 
+                    "Composables (Reusable logic)" , 
+                    "Vue Router (Dynamic Routes , Navigation Guards)" , 
+                    "State Management (Pinia)" , 
+                    "API Calls (Axios , Interceptors)" , 
+                    "Built-in Components (Transition , Teleport , KeepAlive)" , 
+                    "Tooling (Vite , TypeScript , Tailwind CSS)"
+                    ]
+        `,
+        experiences : `
+                    [
+                    "Build admin websites for managing users, content, and orders" , 
+                    "Create reusable interface pieces shared across many pages" , 
+                    "Build forms that check information before it is sent" , 
+                    "Connect websites to online services and show live updates"
+                    ]
+        `,
+        href:'https://github.com/Thitikorn-Nupan?tab=repositories&q=vue',
+        label : '"https://github.com/thitikorn-nupan"',
       }
 
     ]
@@ -688,7 +745,9 @@ export class DetailsComponent {
       'A sample web service with API documentation and a working example.',
       'A hosted code workspace for sharing changes and collaborating with a team.',
       'A tool for automating software build and deployment steps.',
-      'A project planning tool teams use to organize and track work.'
+      'A project planning tool teams use to organize and track work.',
+      'A headless CMS for building web services with a ready-made admin panel.',
+      'Tools for building fast, interactive websites from reusable components.'
     ];
     return summaries[index] ?? 'A closer look at the tools and work behind this profile.';
   }
@@ -699,7 +758,8 @@ export class DetailsComponent {
       'react-ic.png', 'ts-ic.png', 'js-ic.png', 'java-ic.png', 'kotlin-ic.png',
       'sql-server-ic.png', 'mysql-ic.png', 'postgresql-ic.png', 'git-ic.png',
       'dk-ic.png', 'ln-ic.png', 'perfume-shop-app-ic.png', 'review-books-app-ic.png',
-      'maintenance-app-ic.png', 'rest-app-ic.png', 'gitlab-ic.png', 'jenkins-ic.png', 'jira-ic.png'
+      'maintenance-app-ic.png', 'rest-app-ic.png', 'gitlab-ic.png', 'jenkins-ic.png', 'jira-ic.png',
+      'strapi-ic.png', 'vue-ic.png'
     ];
     return `assets/images/${logos[index] ?? 'me.png'}`;
   }

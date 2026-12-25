@@ -63,7 +63,7 @@
             <div class="details-layout">
               <aside class="details-profile">
                 <div class="details-hero">
-                  <p class="details-hero__eyebrow">{{ i < 15 ? 'Technology profile' : 'Project showcase' }}</p>
+                  <p class="details-hero__eyebrow">{{ i < 15 || i > 18 ? 'Technology profile' : 'Project showcase' }}</p>
                   <div class="details-profile__title-row">
                     <h1 class="details-hero__title" [id]="detail.id + '-title'"><span class="text-gradient">{{ detail.header }}</span></h1>
                     <img class="details-profile__logo" [src]="getSkillLogo(i)"

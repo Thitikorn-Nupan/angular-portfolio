@@ -43,6 +43,9 @@ export class SkillsComponent {
       { bsTarget : '#portfolioModal20',  src : 'assets/images/gitlab-ic.png', title : 'GitLab', category: 'tools' },
       { bsTarget : '#portfolioModal21',  src : 'assets/images/jenkins-ic.png', title : 'Jenkins', category: 'tools' },
       { bsTarget : '#portfolioModal22',  src : 'assets/images/jira-ic.png', title : 'Jira', category: 'tools' },
+      // end row
+      { bsTarget : '#portfolioModal23',  src : 'assets/images/strapi-ic.png', title : 'Strapi', category: 'backend' },
+      { bsTarget : '#portfolioModal24',  src : 'assets/images/vue-ic.png', title : 'Vue.js', category: 'frontend' },
     ]
   }
 
