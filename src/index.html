@@ -1,18 +1,44 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta charset="utf-8">
   <title>Thitikorn SDE. Portfolio</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Runs before the first paint, so the page never flashes the wrong theme.
+    // ThemeService uses the same functions while the page stays open.
+    window.portfolioTheme = {
+      // The visitor's own choice while it lasts. Otherwise dark from 18:00 to 06:00
+      // in Thailand (UTC+7, no daylight saving), wherever the visitor is.
+      current: function () {
+        var choice = (localStorage.getItem('portfolio-theme') || '').split('|');
+        if ((choice[0] === 'dark' || choice[0] === 'light') && Date.now() < Number(choice[1])) return choice[0];
+        var hour = (new Date().getUTCHours() + 7) % 24;
+        return hour >= 18 || hour < 6 ? 'dark' : 'light';
+      },
+      // Remembers a manual choice until the next 06:00 or 18:00 in Thailand (23:00 or 11:00 UTC).
+      choose: function (theme) {
+        var hour = 3600000;
+        var until = (Math.floor((Date.now() + hour) / (12 * hour)) + 1) * 12 * hour - hour;
+        localStorage.setItem('portfolio-theme', theme + '|' + until);
+        this.apply(theme);
+      },
+      apply: function (theme) {
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#161c26' : '#ffffff';
+      }
+    };
+    window.portfolioTheme.apply(window.portfolioTheme.current());
+  </script>
   <link rel="icon" type="image/x-icon" href="assets/images/t.png">
-  <!-- Custom Google font-->
+  <meta name="description" content="Portfolio of Thitikorn Nupan, a backend and fullstack developer based in Bangkok, Thailand.">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
 </head>
 <body>
-<!--<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>-->
   <app-root></app-root>
 </body>
 </html>

@@ -1,0 +1,24 @@
+<app-dialog size="large" [heading]="project?.name ?? ''" [logo]="project?.logo">
+  <ng-container *ngIf="project as project">
+    <app-image-gallery [images]="project.screenshots"></app-image-gallery>
+    <div class="detail">
+      <div>
+        <p class="detail__summary">{{ lang.t(project.summary) }}</p>
+        <h3>{{ lang.t(ui.projects.features) }}</h3>
+        <ul>
+          <li *ngFor="let feature of project.features">{{ lang.t(feature) }}</li>
+        </ul>
+        <h3>{{ lang.t(ui.projects.builtWith) }}</h3>
+        <p class="detail__stack">{{ project.stack.join(', ') }}</p>
+        <p class="detail__rating">
+          <app-rating [stars]="project.stars"></app-rating>
+          <span aria-hidden="true">{{ project.stars }} {{ lang.t(ui.skills.rating) }}</span>
+        </p>
+        <a *ngIf="project.liveUrl; else soon" class="button button--primary" [href]="project.liveUrl"
+           target="_blank" rel="noopener noreferrer">{{ lang.t(ui.projects.visit) }}</a>
+        <ng-template #soon><p class="detail__soon">{{ lang.t(ui.projects.comingSoon) }}</p></ng-template>
+      </div>
+      <app-topic-links [compact]="true" [topics]="project.topics"></app-topic-links>
+    </div>
+  </ng-container>
+</app-dialog>

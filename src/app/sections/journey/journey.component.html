@@ -1,0 +1,42 @@
+<section class="section wrap" id="about">
+  <app-section-heading appReveal [heading]="lang.t(ui.journey.title)" [intro]="lang.t(ui.journey.intro)"></app-section-heading>
+
+  <div class="card" appReveal>
+    <h3>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11.5H4zM9 8V4.5h6V8M4 13h16M12 11.8v2.4"/></svg>
+      {{ lang.t(ui.journey.work) }}
+    </h3>
+    <article class="entry" *ngFor="let job of jobs">
+      <p class="entry__period">{{ lang.t(job.period) }}</p>
+      <div>
+        <h4>{{ job.role }}</h4>
+        <p class="entry__place">
+          <img [class.is-white]="job.hasWhiteLogo" [src]="job.logo" alt="" loading="lazy"/>
+          <span>{{ job.organization }}, {{ lang.t(job.location) }}</span>
+        </p>
+        <ul>
+          <li *ngFor="let highlight of job.highlights">{{ lang.t(highlight) }}</li>
+        </ul>
+        <app-skill-list [skills]="job.skills" (openSkill)="openSkill.emit($event)"></app-skill-list>
+      </div>
+    </article>
+  </div>
+
+  <div class="card" appReveal>
+    <h3>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 2 9.8l10 4.8 10-4.8zM6 11.8v4.6c3.2 2.8 8.8 2.8 12 0v-4.6M22 9.8v5.7"/></svg>
+      {{ lang.t(ui.journey.education) }}
+    </h3>
+    <article class="entry" *ngFor="let education of educations">
+      <p class="entry__period">{{ education.period }}</p>
+      <div>
+        <h4>{{ education.major }}</h4>
+        <p class="entry__place">
+          <img [src]="education.logo" alt="" loading="lazy"/>
+          <span>{{ education.school }}, {{ lang.t(education.location) }}</span>
+        </p>
+        <p class="entry__description">{{ lang.t(education.description) }}</p>
+      </div>
+    </article>
+  </div>
+</section>

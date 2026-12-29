@@ -1,0 +1,33 @@
+<app-dialog #gate size="small" [heading]="lang.t(ui.resume.gateTitle)">
+  <form class="gate" (submit)="$event.preventDefault(); submitCode()">
+    <p>{{ lang.t(ui.resume.gateText) }}</p>
+    <label for="resume-access-code">{{ lang.t(ui.resume.gateLabel) }}</label>
+    <input #codeInput id="resume-access-code" type="password" inputmode="numeric" autocomplete="off" maxlength="4"
+           [attr.aria-invalid]="isCodeWrong" aria-describedby="resume-access-error" (input)="onCodeInput()"/>
+    <p class="gate__error" id="resume-access-error" aria-live="polite">{{ isCodeWrong ? lang.t(ui.resume.gateError) : '' }}</p>
+    <button class="button button--primary" type="submit" [disabled]="code.length !== 4">{{ lang.t(ui.resume.view) }}</button>
+  </form>
+</app-dialog>
+
+<app-dialog #viewer size="large" [heading]="lang.t(ui.resume.preview)">
+  <div class="zoom" dialogTools>
+    <button class="icon-button" type="button" [disabled]="zoom <= .75" (click)="setZoom(zoom - .25)" [attr.aria-label]="lang.t(ui.resume.zoomOut)">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+    </button>
+    <button class="zoom__value" type="button" (click)="setZoom(1)" [attr.aria-label]="lang.t(ui.resume.zoomReset)">{{ zoom * 100 }}%</button>
+    <button class="icon-button" type="button" [disabled]="zoom >= 2.5" (click)="setZoom(zoom + .25)" [attr.aria-label]="lang.t(ui.resume.zoomIn)">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>
+    </button>
+  </div>
+
+  <div class="viewer" [attr.aria-busy]="isLoading">
+    <p *ngIf="isLoading" class="viewer__status" role="status">{{ lang.t(ui.resume.loading) }}</p>
+    <p *ngIf="hasError" class="viewer__status" role="alert">{{ lang.t(ui.resume.error) }}</p>
+    <div #pages></div>
+  </div>
+
+  <div class="actions" dialogFooter>
+    <a class="button button--primary" [href]="resumeUrl" download="thitikorn-nupan-resume.pdf">{{ lang.t(ui.resume.download) }}</a>
+    <a class="button" [href]="resumeUrl" target="_blank" rel="noopener noreferrer">{{ lang.t(ui.resume.newTab) }}</a>
+  </div>
+</app-dialog>

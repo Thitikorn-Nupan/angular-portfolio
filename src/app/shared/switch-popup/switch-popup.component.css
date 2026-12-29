@@ -1,0 +1,14 @@
+.popup {
+  width: min(100% - 2rem, 21rem); padding: 2rem 1.5rem; border: 1px solid var(--rule); border-radius: var(--radius-card);
+  background: var(--paper); color: var(--ink); outline: 0; opacity: 0; transform: scale(.97);
+  transition: opacity 150ms ease, transform 150ms var(--ease-out);
+}
+.popup::backdrop { background: rgb(8 11 16 / .6); opacity: 0; transition: opacity 150ms ease; }
+.popup.is-open { opacity: 1; transform: none; }
+.popup.is-open::backdrop { opacity: 1; }
+.popup__content { display: grid; justify-items: center; gap: .25rem; text-align: center; }
+strong { font-size: 1.125rem; font-weight: 600; }
+.popup__hint { color: var(--ink-soft); font-size: .9375rem; }
+.popup__spinner { width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; border: 3px solid var(--rule); border-top-color: var(--accent); border-radius: 50%; animation: popup-spin .8s linear infinite; }
+@keyframes popup-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .popup__spinner { animation: none; } }

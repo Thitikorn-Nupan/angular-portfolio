@@ -1,0 +1,17 @@
+h3 { display: flex; align-items: center; gap: .6rem; padding-bottom: 1rem; font-size: var(--text-md); color: var(--accent); }
+h3 .icon { width: 1.5rem; height: 1.5rem; }
+.card + .card { margin-top: clamp(1rem, 2vw, 1.5rem); }
+.entry { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 1rem clamp(1.5rem, 5vw, 5rem); padding-block: clamp(1.75rem, 3vw, 2.5rem); border-top: 1px solid var(--rule); }
+.entry__period { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+/* The card's own padding closes the list. */
+.entry:last-child { padding-bottom: 0; }
+h4 { font-size: var(--text-lg); }
+.entry__place { display: flex; align-items: center; gap: .6rem; margin-top: .5rem; color: var(--ink-soft); line-height: 1.45; }
+.entry__place img { width: auto; height: 1.35rem; max-width: 3rem; flex: none; object-fit: contain; }
+img.is-white { height: 1.6rem; padding: .25rem .4rem; border-radius: 3px; background: #12161d; }
+ul { display: grid; gap: .5rem; margin-top: 1.25rem; max-width: 44rem; }
+li { position: relative; padding-left: 1.25rem; }
+li::before { content: ''; position: absolute; left: 0; top: .8em; width: .5rem; height: 1px; background: var(--ink-soft); }
+.entry__description { margin-top: 1rem; max-width: 44rem; }
+app-skill-list { margin-top: 1.5rem; }
+@media (max-width: 47.99rem) { .entry { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }

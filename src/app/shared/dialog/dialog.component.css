@@ -1,0 +1,31 @@
+.dialog {
+  width: min(100% - 2rem, var(--width)); max-width: none; max-height: min(90dvh, 60rem);
+  padding: 0; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper); color: var(--ink);
+  overflow: hidden; opacity: 0; transform: translateY(10px) scale(.985);
+  transition: opacity 150ms ease, transform 150ms var(--ease-out);
+}
+.dialog::backdrop { background: rgb(8 11 16 / .6); opacity: 0; transition: opacity 150ms ease; }
+.dialog.is-open { opacity: 1; transform: none; transition-duration: var(--medium); }
+.dialog.is-open::backdrop { opacity: 1; transition-duration: var(--medium); }
+
+.dialog--small { --width: 26rem; }
+.dialog--medium { --width: 60rem; }
+.dialog--large { --width: 74rem; }
+.dialog--full { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; border-radius: 0; }
+
+.dialog__panel { display: flex; flex-direction: column; max-height: inherit; }
+.dialog--full .dialog__panel { height: 100%; }
+.dialog__header {
+  display: flex; align-items: center; gap: .5rem; flex: none;
+  padding: .85rem .85rem .85rem clamp(1.25rem, 3vw, 2.25rem); border-bottom: 1px solid var(--rule);
+}
+.dialog__header img { flex: none; width: 2.25rem; height: 2.25rem; margin-right: .25rem; }
+.dialog__header h2 { flex: 1; min-width: 0; font-size: var(--text-lg); }
+.dialog__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+@media (max-width: 40rem) {
+  .dialog--medium, .dialog--large {
+    width: 100%; margin: auto 0 0; max-height: 92dvh; border-radius: 14px 14px 0 0; transform: translateY(28px);
+  }
+  .dialog--medium.is-open, .dialog--large.is-open { transform: none; }
+}

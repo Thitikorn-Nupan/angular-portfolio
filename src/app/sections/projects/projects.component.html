@@ -1,0 +1,26 @@
+<section class="section wrap" id="apps">
+  <app-section-heading appReveal [heading]="lang.t(ui.projects.title)" [intro]="lang.t(ui.projects.intro)"></app-section-heading>
+
+  <div class="projects">
+    <article class="card project" *ngFor="let project of projects" appReveal>
+      <div class="project__cover">
+        <img [src]="project.cover" width="1200" height="750" alt="" loading="lazy"/>
+      </div>
+      <div class="project__text">
+        <div class="project__title">
+          <img class="logo" [src]="project.logo" width="56" height="56" alt="" loading="lazy"/>
+          <h3>{{ project.name }}</h3>
+        </div>
+        <p class="project__category">{{ lang.t(project.category) }}</p>
+        <p class="project__summary">{{ lang.t(project.summary) }}</p>
+        <button class="project__open" type="button" (click)="detail.open(project)"
+                [attr.aria-label]="lang.t(ui.projects.open) + ': ' + project.name">
+          <span>{{ lang.t(ui.projects.open) }} ({{ project.screenshots.length }} {{ lang.t(ui.projects.images) }})</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<app-project-detail #detail></app-project-detail>

@@ -1,0 +1,25 @@
+.projects { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+.project { position: relative; padding: clamp(1rem, 2.4vw, 2rem); /* Repeats the .reveal timings, which this rule would otherwise replace. */
+  transition: border-color var(--medium) ease, opacity var(--slow) var(--ease-out), transform var(--slow) var(--ease-out); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.project__cover { aspect-ratio: 16 / 10; padding: 7% 7% 0; background: var(--mist); border-radius: var(--radius); overflow: hidden; }
+.project__cover img { width: 100%; height: auto; border-radius: 4px 4px 0 0; transition: transform 420ms var(--ease-out); }
+.project__title { display: flex; align-items: center; gap: .9rem; }
+.project__title img { flex: none; width: 3.5rem; height: 3.5rem; }
+h3 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); }
+.project__category { margin-top: .75rem; color: var(--ink-soft); }
+.project__summary { margin-top: 1.25rem; }
+.project__open { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-top: 1.25rem; color: var(--accent); font-weight: 500; }
+.project__open .icon { transition: transform var(--medium) var(--ease-out); }
+/* The whole row opens the project. */
+.project__open::after { content: ''; position: absolute; inset: 0; }
+.project__open:focus-visible { outline: 0; }
+.project__open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-card); }
+
+@media (hover: hover) and (pointer: fine) {
+  .project:hover { border-color: var(--accent); }
+  .project:hover .project__cover img { transform: translateY(-8px); }
+  .project:hover .project__open .icon { transform: translateX(5px); }
+}
+@media (max-width: 47.99rem) {
+  .project { grid-template-columns: minmax(0, 1fr); }
+}

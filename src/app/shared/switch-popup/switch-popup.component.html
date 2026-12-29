@@ -1,0 +1,7 @@
+<dialog #popup class="popup" (cancel)="$event.preventDefault()">
+  <div class="popup__content" role="status" aria-live="polite">
+    <span class="popup__spinner" aria-hidden="true"></span>
+    <strong>{{ notice?.title }}</strong>
+    <span class="popup__hint">{{ notice?.hint }}</span>
+  </div>
+</dialog>

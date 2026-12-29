@@ -1,0 +1,13 @@
+<section class="section wrap" id="skills">
+  <app-section-heading appReveal [heading]="lang.t(ui.skills.title)" [intro]="lang.t(ui.skills.intro)"></app-section-heading>
+
+  <div class="groups">
+    <div class="card" *ngFor="let group of groups" appReveal>
+      <div>
+        <h3>{{ lang.t(group.name) }}</h3>
+        <p>{{ lang.t(group.hint) }}</p>
+      </div>
+      <app-skill-list [skills]="group.skills" (openSkill)="openSkill.emit($event)"></app-skill-list>
+    </div>
+  </div>
+</section>

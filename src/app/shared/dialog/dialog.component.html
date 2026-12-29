@@ -1,0 +1,15 @@
+<dialog #dialog [class]="'dialog dialog--' + size" [attr.aria-label]="heading"
+        (cancel)="onCancel($event)" (close)="onClosed()" (click)="onBackdropClick($event)">
+  <div class="dialog__panel">
+    <header class="dialog__header">
+      <img *ngIf="logo" class="logo" [src]="logo" width="36" height="36" alt=""/>
+      <h2>{{ heading }}</h2>
+      <ng-content select="[dialogTools]"></ng-content>
+      <button class="icon-button" type="button" [attr.aria-label]="lang.t(ui.close)" (click)="close()">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="dialog__body" #body><ng-content></ng-content></div>
+    <ng-content select="[dialogFooter]"></ng-content>
+  </div>
+</dialog>

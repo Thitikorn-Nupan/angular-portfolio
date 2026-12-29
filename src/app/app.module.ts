@@ -1,33 +1,46 @@
 import {NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
-import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
-import {MenubarComponent} from './menubar/menubar.component';
-import {HeaderComponent} from './header/header.component';
-import {ContactComponent} from './contact/contact.component';
-import {SkillsComponent} from "./skills/skills.component";
-import {DetailsComponent} from "./details/details.component";
-import {AboutComponent} from "./about/about.component";
-import {PublicAppsComponent} from "./public-apps/public-apps.component";
-import {SkillBadgesComponent} from "./skill-badges/skill-badges.component";
+import {ProjectDetailComponent} from './dialogs/project-detail/project-detail.component';
+import {ResumeViewerComponent} from './dialogs/resume-viewer/resume-viewer.component';
+import {SkillDetailComponent} from './dialogs/skill-detail/skill-detail.component';
+import {FooterComponent} from './layout/footer/footer.component';
+import {NavbarComponent} from './layout/navbar/navbar.component';
+import {HeroComponent} from './sections/hero/hero.component';
+import {JourneyComponent} from './sections/journey/journey.component';
+import {ProjectsComponent} from './sections/projects/projects.component';
+import {SkillsComponent} from './sections/skills/skills.component';
+import {DialogComponent} from './shared/dialog/dialog.component';
+import {ImageGalleryComponent} from './shared/image-gallery/image-gallery.component';
+import {RatingComponent} from './shared/rating/rating.component';
+import {RevealDirective} from './shared/reveal.directive';
+import {SectionHeadingComponent} from './shared/section-heading/section-heading.component';
+import {SkillListComponent} from './shared/skill-list/skill-list.component';
+import {SwitchPopupComponent} from './shared/switch-popup/switch-popup.component';
+import {TopicLinksComponent} from './shared/topic-links/topic-links.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    MenubarComponent,
-    HeaderComponent,
-    ContactComponent,
+    NavbarComponent,
+    FooterComponent,
+    HeroComponent,
+    ProjectsComponent,
+    JourneyComponent,
     SkillsComponent,
-    DetailsComponent,
-    AboutComponent,
-    PublicAppsComponent,
-    SkillBadgesComponent
+    SkillDetailComponent,
+    ProjectDetailComponent,
+    ResumeViewerComponent,
+    DialogComponent,
+    ImageGalleryComponent,
+    RatingComponent,
+    RevealDirective,
+    SectionHeadingComponent,
+    SkillListComponent,
+    SwitchPopupComponent,
+    TopicLinksComponent
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule
-  ],
-  providers: [],
+  imports: [BrowserModule],
   bootstrap: [AppComponent]
 })
 export class AppModule {

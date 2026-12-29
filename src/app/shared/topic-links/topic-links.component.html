@@ -1,0 +1,11 @@
+<h3>{{ lang.t(ui.skills.topics) }}</h3>
+<p>{{ lang.t(ui.skills.topicsHint) }}</p>
+<ul [class.is-compact]="compact">
+  <li *ngFor="let topic of topics">
+    <a [href]="googleSearchUrl(topic)" target="_blank" rel="noopener noreferrer"
+       [attr.aria-label]="lang.t(ui.skills.searchGoogle) + ' ' + topic">
+      <span>{{ topic }}</span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+    </a>
+  </li>
+</ul>

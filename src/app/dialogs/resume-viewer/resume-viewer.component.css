@@ -1,0 +1,11 @@
+.gate { display: grid; padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem) 2rem; }
+.gate p { color: var(--ink-soft); }
+label { margin-top: 1.5rem; font-weight: 500; }
+input { width: 100%; height: 3.25rem; margin-top: .4rem; padding-inline: 1rem; border: 1px solid var(--ink-soft); border-radius: var(--radius); background: var(--page); font-size: 1.375rem; letter-spacing: .5em; }
+input[aria-invalid='true'] { border-color: var(--danger); }
+.gate .gate__error { min-height: 1.65em; margin-block: .35rem .75rem; color: var(--danger); font-size: var(--text-sm); }
+.zoom { display: flex; align-items: center; }
+.zoom__value { min-width: 3.25rem; min-height: 2.75rem; text-align: center; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.viewer { min-height: 50vh; padding: 1rem; background: var(--mist); overflow-x: auto; }
+.viewer__status { padding: 2rem 1rem; text-align: center; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; padding: .85rem clamp(1.25rem, 3vw, 2.25rem); border-top: 1px solid var(--rule); }

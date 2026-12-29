@@ -1,0 +1,13 @@
+/* Shared by the skill and project dialogs */
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 4rem); padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem) 3rem; }
+.detail__logo { width: 3.5rem; height: 3.5rem; margin-bottom: 1.25rem; }
+.detail__summary { font-size: 1.1875rem; line-height: 1.55; }
+.detail__rating { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin-top: 1rem; color: var(--ink-soft); font-size: var(--text-sm); }
+h3 { margin-top: 2rem; font-size: var(--text-md); }
+ul { display: grid; gap: .5rem; margin-top: .75rem; }
+li { position: relative; padding-left: 1.6rem; line-height: 1.5; }
+li::before { content: ''; position: absolute; left: .15rem; top: .38em; width: .65rem; height: .35rem; border: solid var(--accent); border-width: 0 0 1.75px 1.75px; transform: rotate(-45deg); }
+.detail__stack { margin-top: .5rem; }
+.detail__soon { display: inline-block; margin-top: 2rem; padding: .5rem .9rem; border-radius: var(--radius); background: var(--mist); color: var(--ink-soft); font-size: .9375rem; }
+.link, .button { margin-top: 2rem; }
+@media (max-width: 47.99rem) { .detail { grid-template-columns: minmax(0, 1fr); } }

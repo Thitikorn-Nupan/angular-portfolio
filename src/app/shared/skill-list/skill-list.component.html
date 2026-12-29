@@ -1,0 +1,8 @@
+<ul>
+  <li *ngFor="let skill of skills">
+    <button type="button" (click)="openSkill.emit(skill)" aria-haspopup="dialog">
+      <img class="logo" [src]="skill.logo" width="28" height="28" alt="" loading="lazy"/>
+      <span>{{ skill.name }}</span>
+    </button>
+  </li>
+</ul>

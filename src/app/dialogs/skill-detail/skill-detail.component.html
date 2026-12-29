@@ -1,0 +1,21 @@
+<app-dialog [heading]="skill?.name ?? ''">
+  <div class="detail" *ngIf="skill as skill">
+    <div class="detail__main">
+      <img class="logo detail__logo" [src]="skill.logo" width="56" height="56" alt=""/>
+      <p class="detail__summary">{{ lang.t(skill.summary) }}</p>
+      <p class="detail__rating">
+        <app-rating [stars]="skill.stars"></app-rating>
+        <span aria-hidden="true">{{ skill.stars }} {{ lang.t(ui.skills.rating) }}</span>
+      </p>
+      <h3>{{ lang.t(ui.skills.canBuild) }}</h3>
+      <ul>
+        <li *ngFor="let item of skill.canBuild">{{ lang.t(item) }}</li>
+      </ul>
+      <a *ngIf="skill.source" class="link" [href]="skill.source" target="_blank" rel="noopener noreferrer">
+        {{ lang.t(ui.skills.source) }}
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m-9 0h9v9"/></svg>
+      </a>
+    </div>
+    <app-topic-links [topics]="skill.topics"></app-topic-links>
+  </div>
+</app-dialog>
