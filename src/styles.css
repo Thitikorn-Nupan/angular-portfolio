@@ -5,6 +5,12 @@
   --page: #f1f4f8;
   --paper: #ffffff; /* cards, dialogs and bars */
   --mist: #eaeef4;
+  --device-edge: rgb(11 13 18 / .12);
+  --control: #f0f4f9; /* switch and round button in the top bar */
+  --control-raised: #ffffff;
+  --solid: #1e293b;
+  --solid-hover: #334155;
+  --on-solid: #ffffff;
   --rule: #d5dbe4;
   --ink: #12161d;
   --ink-soft: #565e6b;
@@ -44,6 +50,12 @@
   --page: #0d1117;
   --paper: #161c26;
   --mist: #222b38;
+  --device-edge: rgb(255 255 255 / .22);
+  --control: #263040;
+  --control-raised: #46536a;
+  --solid: #edf1f7;
+  --solid-hover: #d3dbe7;
+  --on-solid: #161c26;
   --rule: #303b4b;
   --ink: #edf1f7;
   --ink-soft: #a9b4c4;

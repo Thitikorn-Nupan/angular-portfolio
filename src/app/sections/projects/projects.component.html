@@ -3,8 +3,13 @@
 
   <div class="projects">
     <article class="card project" *ngFor="let project of projects" appReveal>
-      <div class="project__cover">
-        <img [src]="project.cover" width="1200" height="750" alt="" loading="lazy"/>
+      <div class="project__cover" aria-hidden="true">
+        <div class="laptop">
+          <img [src]="project.cover.desktop" width="1200" height="750" alt="" loading="lazy"/>
+        </div>
+        <div class="phone">
+          <img [src]="project.cover.mobile" width="480" height="1039" alt="" loading="lazy"/>
+        </div>
       </div>
       <div class="project__text">
         <div class="project__title">
@@ -15,7 +20,7 @@
         <p class="project__summary">{{ lang.t(project.summary) }}</p>
         <button class="project__open" type="button" (click)="detail.open(project)"
                 [attr.aria-label]="lang.t(ui.projects.open) + ': ' + project.name">
-          <span>{{ lang.t(ui.projects.open) }} ({{ project.screenshots.length }} {{ lang.t(ui.projects.images) }})</span>
+          <span>{{ lang.t(ui.projects.open) }} ({{ lang.t(ui.projects.images).replace('{n}', '' + (project.screenshots.length - 1)) }})</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </button>
       </div>

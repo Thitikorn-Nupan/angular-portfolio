@@ -1,4 +1,4 @@
-<app-dialog size="large" [heading]="project?.name ?? ''" [logo]="project?.logo">
+<app-dialog size="large" [heading]="project?.name ?? ''" [logo]="project?.logo" (closed)="project = undefined">
   <ng-container *ngIf="project as project">
     <app-image-gallery [images]="project.screenshots"></app-image-gallery>
     <div class="detail">

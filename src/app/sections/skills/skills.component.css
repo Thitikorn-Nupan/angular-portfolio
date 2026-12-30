@@ -1,8 +1,41 @@
-.groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
-.card { padding: clamp(1.25rem, 2.6vw, 2rem); }
-/* An odd last card fills its row. */
-.card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-h3 { font-size: var(--text-lg); }
-p { margin-top: .2rem; color: var(--ink-soft); font-size: .9375rem; }
-app-skill-list { margin-top: 1.25rem; }
-@media (max-width: 47.99rem) { .groups { grid-template-columns: minmax(0, 1fr); } }
+:host { --pad: clamp(1.25rem, 2.2vw, 2rem); }
+.card { padding: 0; overflow: hidden; }
+h3 { font-size: 1.25rem; }
+p { margin-top: .25rem; color: var(--ink-soft); font-size: 1rem; }
+h4 { margin: 1.35rem 0 .65rem; color: var(--accent); font-size: .9375rem; font-weight: 500; }
+
+.stages { display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
+.stage { display: flex; flex-direction: column; }
+.stage__body { flex: 1; padding: 1.6rem var(--pad) 2rem; }
+.stage + .stage .stage__body { border-left: 1px solid var(--rule); }
+
+/* One pixel wider, so no gap shows between the columns. */
+.stage__drawing { position: relative; display: grid; place-items: center; height: 9rem; margin-right: -1px; background: var(--mist); }
+svg { position: relative; z-index: 1; width: 8.25rem; fill: var(--paper); stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.faint { opacity: .45; }
+
+/* The arrow from the stage before: a dashed line and its head. */
+.stage + .stage .stage__drawing::before {
+  content: ''; position: absolute; top: 50%; right: calc(50% + 5rem); left: -4.5rem;
+  border-top: 2px dashed var(--accent); opacity: .55;
+}
+.stage + .stage .stage__drawing::after {
+  content: ''; position: absolute; top: 50%; right: calc(50% + 5rem); width: .6rem; height: .6rem;
+  border: solid var(--accent); border-width: 2px 2px 0 0; transform: translateY(calc(-50% + 1px)) rotate(45deg);
+}
+
+.teamwork { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; padding: 1.6rem var(--pad); border-top: 1px solid var(--rule); }
+
+@media (max-width: 74.99rem) { .teamwork { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } }
+
+/* Below this width the stages stack, and the arrows point down. */
+@media (max-width: 61.99rem) {
+  .stages { grid-template-columns: minmax(0, 1fr); }
+  .stage + .stage .stage__body { border-left: 0; }
+  .stage__drawing { height: 7.5rem; margin-right: 0; }
+  .stage + .stage .stage__drawing::before {
+    top: -1.5rem; right: auto; left: 50%; height: 2.25rem;
+    border-top: 0; border-left: 2px dashed var(--accent);
+  }
+  .stage + .stage .stage__drawing::after { top: .35rem; right: auto; left: 50%; transform: translateX(calc(-50% + 1px)) rotate(135deg); }
+}

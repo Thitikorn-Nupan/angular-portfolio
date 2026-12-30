@@ -1,7 +1,9 @@
 import {Localized} from '../core/language.service';
 
 export interface Screenshot {
+  /** The picture, or what a video shows before it starts. */
   src: string;
+  video?: string;
   caption: Localized;
 }
 
@@ -11,7 +13,8 @@ export interface Project {
   category: Localized;
   summary: Localized;
   logo: string;
-  cover: string;
+  /** The same app on a computer and on a phone, shown in device frames. */
+  cover: {desktop: string; mobile: string};
   /** What people can do with the app, in plain words. */
   features: Localized[];
   /** Main technologies, shown after the features. */
@@ -27,6 +30,18 @@ export interface Project {
 const shots = (folder: string, files: [file: string, en: string, th: string][]) =>
   files.map(([file, en, th]) => ({src: `assets/images/${folder}${file}`, caption: {en, th}}));
 
+/** A short recording of the app being used, at twice the real speed. */
+const demo = (name: string): Screenshot => ({
+  src: `assets/videos/${name}.webp`,
+  video: `assets/videos/${name}.mp4`,
+  caption: {en: 'Video: using the app', th: 'วิดีโอ: ตัวอย่างการใช้งาน'}
+});
+
+const cover = (name: string) => ({
+  desktop: `assets/images/covers/${name}-desktop.webp`,
+  mobile: `assets/images/covers/${name}-mobile.webp`
+});
+
 export const PROJECTS: Project[] = [
   {
     id: 'perfume-shop',
@@ -37,7 +52,7 @@ export const PROJECTS: Project[] = [
       th: 'ร้านน้ำหอมออนไลน์ ครบตั้งแต่เลือกสินค้า ชำระเงิน ติดตามคำสั่งซื้อ ไปจนถึงระบบจัดการร้าน'
     },
     logo: 'assets/images/app-logos/perfume-shop.webp',
-    cover: 'assets/images/covers/perfume-shop.webp',
+    cover: cover('perfume-shop'),
     features: [
       {en: 'Customers search, choose a size, and pay by card or PromptPay', th: 'ลูกค้าค้นหาสินค้า เลือกขนาด และจ่ายด้วยบัตรหรือพร้อมเพย์'},
       {en: 'Customers follow the status of their orders', th: 'ลูกค้าติดตามสถานะคำสั่งซื้อได้'},
@@ -52,8 +67,7 @@ export const PROJECTS: Project[] = [
       'PDF & Excel Export', 'Bootstrap 5'
     ],
     stars: 5,
-    screenshots: shots('perfumes-shop-v2/', [
-      ['02-product-catalog.jpg', 'Product catalog', 'รายการสินค้า'],
+    screenshots: [demo('perfume-shop'), ...shots('perfumes-shop-v2/', [
       ['15-search-category-english.jpg', 'Search and categories', 'ค้นหาและหมวดหมู่'],
       ['03-product-detail-reviews.jpg', 'Product detail and reviews', 'รายละเอียดสินค้าและรีวิว'],
       ['16-product-size-selection.jpg', 'Size selection', 'เลือกขนาดสินค้า'],
@@ -69,7 +83,7 @@ export const PROJECTS: Project[] = [
       ['12-sales-report-export.jpg', 'Admin: sales report export', 'หลังบ้าน: ส่งออกรายงานยอดขาย'],
       ['13-admin-member-orders.jpg', 'Admin: member orders', 'หลังบ้าน: คำสั่งซื้อของสมาชิก'],
       ['01-login.jpg', 'Login', 'เข้าสู่ระบบ']
-    ])
+    ])]
   },
   {
     id: 'reviews-book',
@@ -80,7 +94,7 @@ export const PROJECTS: Project[] = [
       th: 'แอปรีวิวหนังสือที่ผู้อ่านค้นหา ให้คะแนน และเขียนรีวิวได้ พร้อมหน้าสถิติสำหรับผู้ดูแล'
     },
     logo: 'assets/images/app-logos/reviews-book.webp',
-    cover: 'assets/images/covers/reviews-book.webp',
+    cover: cover('reviews-book'),
     features: [
       {en: 'Readers find books by name or category', th: 'ผู้อ่านค้นหาหนังสือตามชื่อหรือหมวดหมู่'},
       {en: 'Readers rate books and write reviews', th: 'ผู้อ่านให้คะแนนและเขียนรีวิว'},
@@ -95,8 +109,7 @@ export const PROJECTS: Project[] = [
       'Apache ECharts', 'Dark Mode', 'Tailwind CSS'
     ],
     stars: 5,
-    screenshots: shots('reviews-book-v2/', [
-      ['01-book-catalog.jpg', 'Book catalog', 'รายการหนังสือ'],
+    screenshots: [demo('reviews-book'), ...shots('reviews-book-v2/', [
       ['02-category-filter.jpg', 'Category filter', 'กรองตามหมวดหมู่'],
       ['03-book-detail-write-review.jpg', 'Book detail and review form', 'รายละเอียดหนังสือและฟอร์มรีวิว'],
       ['04-review-history.jpg', 'Review history', 'ประวัติการรีวิว'],
@@ -111,33 +124,48 @@ export const PROJECTS: Project[] = [
       ['13-mobile-catalog.jpg', 'Mobile: catalog', 'มือถือ: รายการหนังสือ'],
       ['14-mobile-menu.jpg', 'Mobile: menu', 'มือถือ: เมนู'],
       ['15-mobile-statistics.jpg', 'Mobile: statistics', 'มือถือ: สถิติ']
-    ])
+    ])]
   },
   {
     id: 'maintenance-system',
     name: 'Maintenance System',
     category: {en: 'Management', th: 'จัดการงาน'},
     summary: {
-      en: 'A maintenance app for recording service work and managing members, companies, and invoices.',
-      th: 'ระบบซ่อมบำรุงสำหรับบันทึกงานบริการ จัดการสมาชิก บริษัท และใบแจ้งหนี้'
+      en: 'A dormitory maintenance app for billing repair work and managing residents, rooms, and service companies.',
+      th: 'ระบบแจ้งซ่อมบำรุงหอพัก ออกใบแจ้งหนี้ค่า\u2060ซ่อม และจัดการผู้พักอาศัย ห้องพัก และบริษัทผู้ให้บริการ'
     },
     logo: 'assets/images/app-logos/maintenance.webp',
-    cover: 'assets/images/covers/maintenance.webp',
+    cover: cover('maintenance'),
     features: [
-      {en: 'Staff record repair jobs by type of work', th: 'พนักงานบันทึกงานซ่อมแยกตามประเภท'},
-      {en: 'Staff look up past jobs and invoices', th: 'พนักงานค้นดูประวัติงานและใบแจ้งหนี้'},
-      {en: 'Admins manage members and service companies', th: 'ผู้ดูแลจัดการสมาชิกและบริษัทผู้ให้บริการ'}
+      {en: 'Admins bill repair jobs and print the invoice as a PDF', th: 'ผู้ดูแลออกใบแจ้งหนี้ค่าซ่อมและพิมพ์เป็น PDF'},
+      {en: 'Admins export income reports to PDF and Excel', th: 'ผู้ดูแลส่งออกรายงานรายได้เป็น PDF และ Excel'},
+      {en: 'Admins manage residents, rooms, and service companies', th: 'ผู้ดูแลจัดการผู้พักอาศัย ห้องพัก และบริษัทผู้ให้บริการ'},
+      {en: 'Residents log in to see their own invoices', th: 'ผู้พักอาศัยเข้าสู่ระบบเพื่อดูใบแจ้งหนี้ของตัวเอง'}
     ],
     stack: ['Angular', 'Spring Boot', 'MySQL', 'Bootstrap'],
     topics: [
-      'Spring Security', 'JWT Authentication', 'Rules & Authorities', 'Time Expiry JWT', 'JPA Hibernate',
-      'Handler Exceptions', 'MySQL Database', 'Relations Tables', 'HTTP Protocol', 'Template-driven Forms',
-      'Routing', 'Observable', 'Bootstrap 5', 'Parents & Child Components'
+      'Spring Boot 3', 'Spring Security', 'JWT Authentication', 'Roles & Permissions', 'Spring Data JDBC', 'REST API',
+      'Handler Exceptions', 'MySQL Database', 'Relations Tables', 'Email Confirmation', 'PDF & Excel Export',
+      'Angular 17', 'Angular Route Guards', 'HTTP Interceptors', 'Reactive Forms', 'RxJS Observable', 'Bootstrap 5'
     ],
     stars: 5,
-    screenshots: Array.from({length: 17}, (_, i) => ({
-      src: `assets/images/mst-e${i + 1}.jpeg`,
-      caption: {en: 'App screen', th: 'หน้าจอแอป'}
-    }))
+    screenshots: [demo('maintenance'), ...shots('maintenance-system-v2/', [
+      ['02-invoice-detail.jpg', 'Invoice detail', 'รายละเอียดใบแจ้งหนี้'],
+      ['03-invoice-pdf.jpg', 'Invoice as PDF', 'ใบแจ้งหนี้แบบ PDF'],
+      ['04-income-report.jpg', 'Income report', 'รายงานสรุปรายได้'],
+      ['05-new-invoice.jpg', 'Create an invoice', 'สร้างใบแจ้งหนี้'],
+      ['06-maintenance-history.jpg', 'Maintenance history', 'ประวัติงานซ่อม'],
+      ['07-companies.jpg', 'Service companies', 'บริษัทผู้ให้บริการ'],
+      ['08-new-company.jpg', 'Add a company', 'เพิ่มบริษัท'],
+      ['09-users.jpg', 'Residents and admins', 'ผู้พักอาศัยและผู้ดูแล'],
+      ['10-edit-user.jpg', 'Edit a resident', 'แก้ไขข้อมูลผู้พักอาศัย'],
+      ['11-rooms.jpg', 'Rooms', 'ห้องพัก'],
+      ['12-my-invoices.jpg', 'Resident: my invoices', 'ผู้พักอาศัย: ใบแจ้งหนี้ของฉัน'],
+      ['13-account-settings.jpg', 'Account settings', 'ตั้งค่าบัญชี'],
+      ['14-login.jpg', 'Login', 'เข้าสู่ระบบ'],
+      ['15-mobile-history.jpg', 'Mobile: maintenance history', 'มือถือ: ประวัติงานซ่อม'],
+      ['16-mobile-invoices.jpg', 'Mobile: invoices', 'มือถือ: ใบแจ้งหนี้'],
+      ['17-mobile-menu.jpg', 'Mobile: menu', 'มือถือ: เมนู']
+    ])]
   }
 ];

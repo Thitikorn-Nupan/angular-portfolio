@@ -1,4 +1,4 @@
-import {Component, ElementRef, Input, ViewChild} from '@angular/core';
+import {Component, ElementRef, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import {LanguageService} from '../../core/language.service';
 import {UI} from '../../data/ui.data';
 
@@ -14,6 +14,7 @@ export class DialogComponent {
   @Input({required: true}) heading = '';
   @Input() logo?: string;
   @Input() size: 'small' | 'medium' | 'large' | 'full' = 'medium';
+  @Output() readonly closed = new EventEmitter<void>();
   @ViewChild('dialog', {static: true}) private dialogRef!: ElementRef<HTMLDialogElement>;
   @ViewChild('body', {static: true}) private bodyRef!: ElementRef<HTMLElement>;
   protected readonly ui = UI;
@@ -48,6 +49,7 @@ export class DialogComponent {
 
   protected onClosed(): void {
     this.dialogRef.nativeElement.classList.remove('is-open');
+    this.closed.emit();
   }
 
   protected onBackdropClick(event: MouseEvent): void {
