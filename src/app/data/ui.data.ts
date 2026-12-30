@@ -43,7 +43,7 @@ export const UI = {
       th: 'แอปพลิเคชันที่ผมออกแบบและพัฒนา กดดูหน้าจอจริงและสิ่งที่แต่ละแอปทำได้'
     },
     open: {en: 'See the app screens', th: 'ดูหน้าจอแอป'},
-    images: {en: 'images', th: 'ภาพ'},
+    images: {en: 'video + {n} images', th: 'วิดีโอ + {n} ภาพ'},
     features: {en: 'What it does', th: 'แอปนี้ทำอะไรได้'},
     builtWith: {en: 'Built with', th: 'สร้างด้วย'},
     comingSoon: {en: 'Live demo coming soon', th: 'เว็บตัวอย่างจะเปิดเร็ว ๆ นี้'},
@@ -59,10 +59,10 @@ export const UI = {
     education: {en: 'Education', th: 'การศึกษา'}
   },
   skills: {
-    title: {en: 'Skills', th: 'ทักษะ'},
+    title: {en: 'I take care of every part of your app, from screen to data', th: 'ดูแลแอปของคุณได้\u2060ทุก\u2060ส่วน ตั้งแต่หน้าจอถึงข้อมูล'},
     intro: {
-      en: 'The tools I work with, grouped by what they are for. Select one to see what I can do with it.',
-      th: 'เครื่องมือที่ผมใช้ แบ่งตามหน้าที่ กด\u2060แต่ละ\u2060รายการเพื่อดูว่าผมทำอะไรได้บ้าง'
+      en: 'This is how an app works, with the tools I use at each step. Select one to see what I can do with it.',
+      th: 'นี่คือเส้นทางของแอปหนึ่งตัว และเครื่องมือที่ผมใช้ในแต่ละช่วง กด\u2060เพื่อดูว่าผมทำอะไรได้บ้าง'
     },
     topics: {en: 'Technical details', th: 'รายละเอียดทางเทคนิค'},
     topicsHint: {en: 'Not sure what a term means? Select it to search on Google.', th: 'ไม่คุ้นกับคำไหน กดเพื่อค้นหาใน Google ได้เลย'},
@@ -71,18 +71,35 @@ export const UI = {
     searchGoogle: {en: 'Search Google for', th: 'ค้นหาใน Google:'},
     rating: {en: 'out of 5, self-assessed', th: 'จาก 5 ประเมินด้วยตนเอง'}
   },
-  categories: {
-    backend: {name: {en: 'Backend', th: 'Backend'}, hint: {en: 'The system behind the screens', th: 'ระบบที่ทำงานอยู่เบื้องหลัง'}},
-    frontend: {name: {en: 'Frontend', th: 'Frontend'}, hint: {en: 'The screens people use', th: 'หน้าจอที่ผู้ใช้เห็นและใช้งาน'}},
-    mobile: {name: {en: 'Mobile', th: 'มือถือ'}, hint: {en: 'Apps for phones', th: 'แอปบนมือถือ'}},
-    database: {name: {en: 'Database', th: 'ฐานข้อมูล'}, hint: {en: 'Where information is stored', th: 'ที่จัดเก็บข้อมูล'}},
-    tools: {name: {en: 'Tools', th: 'เครื่องมือ'}, hint: {en: 'For teamwork and going online', th: 'สำหรับทำงานเป็นทีมและนำระบบขึ้นใช้งาน'}}
+  /** The path through an app, told by what each part gives the people who use it. */
+  skillStages: {
+    screen: {
+      heading: {en: 'People can use it right away', th: 'ผู้ใช้เปิดแล้วใช้เป็นทันที'},
+      hint: {en: 'What people see and touch', th: 'สิ่งที่ผู้ใช้เห็นและกด'},
+      frontend: {en: 'Websites (Frontend)', th: 'เว็บไซต์ (Frontend)'},
+      mobile: {en: 'Phone apps (Mobile)', th: 'แอปมือถือ (Mobile)'}
+    },
+    system: {
+      heading: {en: 'It works safely in the background', th: 'ระบบทำงานอย่างปลอดภัย'},
+      hint: {en: 'What happens behind the screens', th: 'สิ่งที่ทำงานอยู่เบื้องหลัง'},
+      backend: {en: 'Systems (Backend)', th: 'ระบบหลังบ้าน (Backend)'}
+    },
+    data: {
+      heading: {en: 'Data stays complete and easy to find', th: 'ข้อมูลอยู่ครบ หาเจอเสมอ'},
+      hint: {en: 'Where information is kept', th: 'ที่เก็บข้อมูลทั้งหมด'},
+      database: {en: 'Storage (Database)', th: 'ฐานข้อมูล (Database)'}
+    },
+    teamwork: {
+      heading: {en: 'A team can carry it on, and it is ready to go online', th: 'ทีมทำงานต่อได้ และ\u2060แอป\u2060พร้อมขึ้นออนไลน์'},
+      hint: {en: 'Tools I use along the way (Tools)', th: 'เครื่องมือที่ใช้ตลอดเส้นทาง (Tools)'}
+    }
   },
   gallery: {
     previous: {en: 'Previous screenshot', th: 'ภาพก่อนหน้า'},
     next: {en: 'Next screenshot', th: 'ภาพถัดไป'},
     enlarge: {en: 'See full image', th: 'ดูภาพเต็ม'},
-    error: {en: 'This screenshot could not be loaded.', th: 'โหลดภาพนี้ไม่สำเร็จ'}
+    enlargeVideo: {en: 'Enlarge video', th: 'ขยายวิดีโอ'},
+    error: {en: 'This could not be loaded.', th: 'โหลดไม่สำเร็จ'}
   },
   contact: {
     title: {en: 'Let’s connect', th: 'มาพูดคุยกัน'},

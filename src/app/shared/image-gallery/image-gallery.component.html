@@ -1,28 +1,40 @@
 <div class="gallery" (keydown)="onKeydown($event)">
-  <button class="gallery__stage gallery__stage--preview" type="button" (click)="openFull()"
-          [attr.aria-label]="lang.t(ui.gallery.enlarge) + ': ' + lang.t(images[index].caption)">
+  <!-- A video has its own controls, so it can not be inside a button. -->
+  <div *ngIf="current.video; else preview" class="gallery__stage gallery__stage--video">
+    <ng-container *ngIf="!isFull"><ng-container *ngTemplateOutlet="movie"></ng-container></ng-container>
+  </div>
+  <ng-template #preview><button class="gallery__stage gallery__stage--preview" type="button" (click)="openFull()"
+          [attr.aria-label]="lang.t(ui.gallery.enlarge) + ': ' + lang.t(current.caption)">
     <ng-container *ngTemplateOutlet="picture"></ng-container>
-  </button>
+  </button></ng-template>
   <div class="gallery__bar">
     <ng-container *ngTemplateOutlet="controls"></ng-container>
     <button class="button gallery__enlarge" type="button" (click)="openFull()">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
-      {{ lang.t(ui.gallery.enlarge) }}
+      {{ lang.t(current.video ? ui.gallery.enlargeVideo : ui.gallery.enlarge) }}
     </button>
   </div>
 </div>
 
-<app-dialog #viewer size="full" [heading]="lang.t(images[index].caption)" (keydown)="onKeydown($event)">
+<app-dialog #viewer size="full" [heading]="lang.t(current.caption)" (keydown)="onKeydown($event)" (closed)="isFull = false">
   <div class="gallery gallery--full">
-    <div class="gallery__stage" #stage tabindex="0" role="region" [attr.aria-label]="lang.t(images[index].caption)">
-      <ng-container *ngTemplateOutlet="picture"></ng-container>
+    <div class="gallery__stage" #stage tabindex="0" role="region" [class.gallery__stage--video]="current.video"
+         [attr.aria-label]="lang.t(current.caption)">
+      <ng-container *ngIf="isFull"><ng-container *ngTemplateOutlet="current.video ? movie : picture"></ng-container></ng-container>
     </div>
     <div class="gallery__bar"><ng-container *ngTemplateOutlet="controls"></ng-container></div>
   </div>
 </app-dialog>
 
+<ng-template #movie>
+  <video [src]="current.video" [poster]="current.src" [muted]="true" [autoplay]="autoplay" loop playsinline controls
+         width="1280" height="800" [attr.aria-label]="lang.t(current.caption)" [hidden]="hasError"
+         (loadedmetadata)="onVideoReady($event)" (timeupdate)="onVideoTime($event)" (error)="onError()"></video>
+  <span *ngIf="hasError" role="status">{{ lang.t(ui.gallery.error) }}</span>
+</ng-template>
+
 <ng-template #picture>
-  <img [src]="images[index].src" [alt]="lang.t(images[index].caption)" [class.is-loading]="isLoading"
+  <img [src]="current.src" [alt]="lang.t(current.caption)" [class.is-loading]="isLoading"
        [hidden]="hasError" (load)="onLoad()" (error)="onError()"/>
   <span *ngIf="hasError" role="status">{{ lang.t(ui.gallery.error) }}</span>
 </ng-template>
@@ -35,6 +47,6 @@
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
   </button>
   <p class="gallery__caption" aria-live="polite">
-    <span>{{ index + 1 }} / {{ images.length }}</span> {{ lang.t(images[index].caption) }}
+    <span>{{ index + 1 }} / {{ images.length }}</span> {{ lang.t(current.caption) }}
   </p>
 </ng-template>

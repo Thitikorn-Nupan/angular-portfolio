@@ -1,13 +1,49 @@
 <section class="section wrap" id="skills">
   <app-section-heading appReveal [heading]="lang.t(ui.skills.title)" [intro]="lang.t(ui.skills.intro)"></app-section-heading>
 
-  <div class="groups">
-    <div class="card" *ngFor="let group of groups" appReveal>
+  <div class="card" appReveal>
+    <ol class="stages">
+      <li class="stage" *ngFor="let stage of stages">
+        <div class="stage__drawing" [ngSwitch]="stage.drawing" aria-hidden="true">
+          <svg *ngSwitchCase="'screen'" viewBox="0 0 120 72">
+            <rect x="6" y="6" width="82" height="56" rx="6"/>
+            <path d="M6 19h82M14 12.5h.1M20 12.5h.1M26 12.5h.1"/>
+            <path class="faint" d="M16 30h28M16 38h40M16 46h22"/>
+            <rect x="78" y="22" width="32" height="46" rx="6"/>
+            <path d="M90 61.5h8"/>
+            <path class="faint" d="M85 33h18M85 41h12"/>
+          </svg>
+          <svg *ngSwitchCase="'system'" viewBox="0 0 120 72">
+            <rect x="18" y="8" width="66" height="22" rx="5"/>
+            <rect x="18" y="38" width="66" height="22" rx="5"/>
+            <path d="M28 19h.1M35 19h.1M28 49h.1M35 49h.1"/>
+            <path class="faint" d="M50 19h24M50 49h12"/>
+            <path d="M88 28l17 6v13c0 10-7 17-17 21-10-4-17-11-17-21V34z"/>
+            <path d="M80.5 48l5.5 5.5 10-11"/>
+          </svg>
+          <svg *ngSwitchCase="'data'" viewBox="0 0 120 72">
+            <path d="M30 15v42c0 5 13.4 9 30 9s30-4 30-9V15"/>
+            <ellipse cx="60" cy="15" rx="30" ry="9"/>
+            <path d="M30 29c0 5 13.4 9 30 9s30-4 30-9M30 43c0 5 13.4 9 30 9s30-4 30-9"/>
+          </svg>
+        </div>
+        <div class="stage__body">
+          <h3>{{ lang.t(stage.heading) }}</h3>
+          <p>{{ lang.t(stage.hint) }}</p>
+          <ng-container *ngFor="let group of stage.groups">
+            <h4>{{ lang.t(group.name) }}</h4>
+            <app-skill-list [skills]="group.skills" (openSkill)="openSkill.emit($event)"></app-skill-list>
+          </ng-container>
+        </div>
+      </li>
+    </ol>
+
+    <div class="teamwork">
       <div>
-        <h3>{{ lang.t(group.name) }}</h3>
-        <p>{{ lang.t(group.hint) }}</p>
+        <h3>{{ lang.t(teamwork.heading) }}</h3>
+        <p>{{ lang.t(teamwork.hint) }}</p>
       </div>
-      <app-skill-list [skills]="group.skills" (openSkill)="openSkill.emit($event)"></app-skill-list>
+      <app-skill-list [skills]="teamwork.skills" (openSkill)="openSkill.emit($event)"></app-skill-list>
     </div>
   </div>
 </section>
