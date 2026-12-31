@@ -3,15 +3,14 @@ h3 { font-size: var(--text-md); }
 p { margin-top: .25rem; color: var(--ink-soft); font-size: var(--text-sm); }
 ul { margin-top: .75rem; border-top: 1px solid var(--rule); }
 li { border-bottom: 1px solid var(--rule); }
-a {
+a:not(.badge) {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   min-height: 2.75rem; padding-block: .5rem; line-height: 1.45; overflow-wrap: anywhere;
   transition: color var(--fast) ease;
 }
 .icon { width: 1rem; height: 1rem; color: var(--ink-soft); transition: color var(--fast) ease; }
 ul.is-compact { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; }
-.is-compact li { border: 1px solid var(--rule); border-radius: var(--radius); }
-.is-compact a { gap: .6rem; padding-inline: .85rem; font-size: .9375rem; }
+.is-compact li { border: 0; }
 @media (hover: hover) and (pointer: fine) {
-  a:hover, a:hover .icon { color: var(--accent); }
+  a:not(.badge):hover, a:hover .icon { color: var(--accent); }
 }

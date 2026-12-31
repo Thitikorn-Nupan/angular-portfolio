@@ -16,7 +16,7 @@
         </p>
         <a *ngIf="project.liveUrl; else soon" class="button button--primary" [href]="project.liveUrl"
            target="_blank" rel="noopener noreferrer">{{ lang.t(ui.projects.visit) }}</a>
-        <ng-template #soon><p class="detail__soon">{{ lang.t(ui.projects.comingSoon) }}</p></ng-template>
+        <ng-template #soon><p class="badge detail__soon">{{ lang.t(ui.projects.comingSoon) }}</p></ng-template>
       </div>
       <app-topic-links [compact]="true" [topics]="project.topics"></app-topic-links>
     </div>

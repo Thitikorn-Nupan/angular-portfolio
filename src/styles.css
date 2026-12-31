@@ -12,14 +12,24 @@
   --solid-hover: #334155;
   --on-solid: #ffffff;
   --rule: #d5dbe4;
+  --action: #2559e0; /* main buttons */
+  --action-deep: #1b45b8;
+  --flourish: #6d3fd0; /* pen stroke under the job title */
+  --timeline: #6f63e4;
+  --award: #b7790f;
+  --timeline-line: #cfd3ea;
+  --frame: linear-gradient(135deg, #f9eee6, #e9ecf6 45%, #dde5fb);
+  --glow-base: #ffffff;
+  --glow-sky: #f0f6fc;
+  --glow-lavender: #ecebfb;
   --ink: #12161d;
   --ink-soft: #565e6b;
   --accent: #21427f;
   --accent-deep: #17305e;
   --danger: #a32a2a;
   --positive: #2f9e62;
-  --band: #17305e; /* footer */
-  --portrait: #dfe6f1;
+  --band: linear-gradient(160deg, #11192c, #1f2b41); /* footer */
+  --portrait: #ffffff;
   --card-shadow: 0 1px 2px rgb(18 22 29 / .05), 0 6px 20px rgb(18 22 29 / .04);
 
   --font: 'IBM Plex Sans', 'IBM Plex Sans Thai', system-ui, sans-serif;
@@ -57,13 +67,22 @@
   --solid-hover: #d3dbe7;
   --on-solid: #161c26;
   --rule: #303b4b;
+  --action: #3b6ae6;
+  --action-deep: #2f59cc;
+  --flourish: #a78bfa;
+  --timeline: #7a6ff0;
+  --award: #f0bd4f;
+  --timeline-line: #363f58;
+  --frame: linear-gradient(135deg, #3a3340, #28324a 45%, #26365f);
+  --glow-base: #0d1117;
+  --glow-sky: #121b2a;
+  --glow-lavender: #1b1b33;
   --ink: #edf1f7;
   --ink-soft: #a9b4c4;
   --accent: #a6bef2;
   --accent-deep: #c4d4f8;
   --danger: #ff9d9d;
   --positive: #5fd394;
-  --band: #1b2d52;
   --portrait: #41506a;
   --card-shadow: none;
 }
@@ -123,8 +142,23 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
   transition: background-color var(--fast) ease, border-color var(--fast) ease, color var(--fast) ease, transform var(--fast) var(--ease-out);
 }
 .button:active { transform: scale(.97); }
-.button--primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.button--primary { background: var(--action); border-color: var(--action); color: #fff; }
 .button[disabled] { opacity: .45; cursor: default; }
+
+/* The one badge of the site. Set --tint for its colour. */
+.badge {
+  --tint: var(--accent);
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; padding: .25rem .85rem;
+  border: 1px solid color-mix(in srgb, var(--tint) 32%, var(--paper)); border-radius: 99px;
+  background: color-mix(in srgb, var(--tint) 10%, var(--paper)); box-shadow: 0 1px 3px color-mix(in srgb, var(--tint) 14%, transparent);
+  font-size: .9375rem; font-weight: 500; line-height: 1.3;
+  transition: background-color var(--fast) ease, border-color var(--fast) ease, transform var(--fast) var(--ease-out);
+}
+.badge .logo { width: 1.375rem; height: 1.375rem; }
+.badge .icon { width: 1.125rem; height: 1.125rem; color: var(--tint); }
+:is(a, button).badge:active { transform: scale(.97); }
+/* Easier to hit with a finger. */
+@media (pointer: coarse) { :is(a, button).badge { min-height: 2.75rem; } }
 
 .icon-button {
   display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none;
@@ -143,7 +177,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
 
 @media (hover: hover) and (pointer: fine) {
   .button:not([disabled]):hover { border-color: var(--ink); }
-  .button--primary:not([disabled]):hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+  .button--primary:not([disabled]):hover { background: var(--action-deep); border-color: var(--action-deep); }
+  :is(a, button).badge:hover { border-color: var(--tint); background: color-mix(in srgb, var(--tint) 20%, var(--paper)); }
   .icon-button:not([disabled]):hover { background: var(--mist); }
   .link:hover { background-size: 100% 1px; }
 }
