@@ -8,6 +8,8 @@ export interface Job {
   logo: string;
   /** The logo is white, so it needs a dark background. */
   hasWhiteLogo?: boolean;
+  isCurrent?: boolean;
+  /** The first one stands out above the others. */
   highlights: Localized[];
   /** Names from SKILLS. */
   skills: string[];
@@ -30,6 +32,7 @@ export const JOBS: Job[] = [
     organization: 'Mediplex Thailand',
     location: {en: 'Bang Phli, Samut Prakan', th: 'บางพลี สมุทรปราการ'},
     logo: 'assets/images/current-company-logo.png',
+    isCurrent: true,
     highlights: [
       {
         en: 'Developed and maintained ERP applications for a medical equipment company.',

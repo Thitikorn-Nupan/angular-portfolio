@@ -30,7 +30,7 @@ export const UI = {
       },
       {
         label: {en: 'Based in', th: 'อยู่ที่'},
-        value: {en: 'Bangkok, Thailand', th: 'กรุงเทพฯ'},
+        value: {en: 'Full-time & Contract', th: 'ประจำ & สัญญาจ้าง'},
         icon: 'M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11ZM12 7.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z'
       }
     ],
@@ -56,7 +56,8 @@ export const UI = {
       th: 'ทุกก้าวช่วยให้พื้นฐานด้านซอฟต์แวร์ของผมแข็งแรงขึ้น'
     },
     work: {en: 'Work experience', th: 'ประสบการณ์ทำงาน'},
-    education: {en: 'Education', th: 'การศึกษา'}
+    education: {en: 'Education', th: 'การศึกษา'},
+    present: {en: 'Present', th: 'ปัจจุบัน'}
   },
   skills: {
     title: {en: 'I take care of every part of your app, from screen to data', th: 'ดูแลแอปของคุณได้\u2060ทุก\u2060ส่วน ตั้งแต่หน้าจอถึงข้อมูล'},
@@ -105,7 +106,7 @@ export const UI = {
     title: {en: 'Let’s connect', th: 'มาพูดคุยกัน'},
     intro: {
       en: 'Explore my work, get in touch, or read my resume.',
-      th: 'ติดตามผลงาน ติดต่อพูดคุย หรือดูเรซูเม่ของผม'
+      th: 'ติดตามผลงาน ติดต่อ\u2060พูด\u2060คุย หรือดูเรซูเม่ของผม'
     },
     resumeHint: {en: 'My work history', th: 'ประวัติการทำงาน'},
     backToTop: {en: 'Back to top', th: 'กลับขึ้นด้านบน'}

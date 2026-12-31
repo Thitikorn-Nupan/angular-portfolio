@@ -7,6 +7,8 @@ export interface Skill {
   name: string;
   category: SkillCategory;
   logo: string;
+  /** The brand colour behind the badge. */
+  tint: string;
   /** Self-assessed level, 1 to 5. */
   stars: number;
   summary: Localized;
@@ -22,6 +24,7 @@ export const SKILLS: Skill[] = [
     name: 'Spring Boot',
     category: 'backend',
     logo: 'assets/images/spring-boot-ic.png',
+    tint: '#5fa83a',
     stars: 5,
     summary: {
       en: 'Tools for building secure web services and connecting applications to databases and mobile apps.',
@@ -51,6 +54,7 @@ export const SKILLS: Skill[] = [
     name: 'Android Studio',
     category: 'mobile',
     logo: 'assets/images/android-studio-ic.png',
+    tint: '#3b82c4',
     stars: 4,
     summary: {
       en: 'Tools and concepts I use to build Android apps and connect them to online services.',
@@ -77,6 +81,7 @@ export const SKILLS: Skill[] = [
     name: 'Node.js',
     category: 'backend',
     logo: 'assets/images/node-js-ic.png',
+    tint: '#4c9a4a',
     stars: 5,
     summary: {
       en: 'A JavaScript and TypeScript toolkit for building web services and working with data.',
@@ -108,6 +113,7 @@ export const SKILLS: Skill[] = [
     name: 'Angular',
     category: 'frontend',
     logo: 'assets/images/ng-ic.png',
+    tint: '#d6233c',
     stars: 5,
     summary: {
       en: 'Tools for building interactive websites, forms, and web applications.',
@@ -136,6 +142,7 @@ export const SKILLS: Skill[] = [
     name: 'React',
     category: 'frontend',
     logo: 'assets/images/react-ic.png',
+    tint: '#3aa7c9',
     stars: 3,
     summary: {
       en: 'Tools for creating interactive websites from reusable interface pieces.',
@@ -163,6 +170,7 @@ export const SKILLS: Skill[] = [
     name: 'TypeScript',
     category: 'frontend',
     logo: 'assets/images/ts-ic.png',
+    tint: '#3178c6',
     stars: 4,
     summary: {
       en: 'A safer way to write JavaScript that helps catch mistakes while building an app.',
@@ -191,6 +199,7 @@ export const SKILLS: Skill[] = [
     name: 'JavaScript',
     category: 'frontend',
     logo: 'assets/images/js-ic.png',
+    tint: '#d4a900',
     stars: 4,
     summary: {
       en: 'The programming language behind many interactive websites and web services.',
@@ -219,6 +228,7 @@ export const SKILLS: Skill[] = [
     name: 'Java',
     category: 'backend',
     logo: 'assets/images/java-ic.png',
+    tint: '#d9772b',
     stars: 5,
     summary: {
       en: 'A general-purpose language I use for web services and Android development.',
@@ -247,6 +257,7 @@ export const SKILLS: Skill[] = [
     name: 'Kotlin',
     category: 'mobile',
     logo: 'assets/images/kotlin-ic.png',
+    tint: '#8a5cd6',
     stars: 4,
     summary: {
       en: 'A language I use to build Android apps and server-side features.',
@@ -274,6 +285,7 @@ export const SKILLS: Skill[] = [
     name: 'Flutter',
     category: 'mobile',
     logo: 'assets/images/flutter-ic.svg',
+    tint: '#2a7fd0',
     stars: 3,
     summary: {
       en: 'A toolkit I use to build mobile apps for Android and iPhone from one codebase.',
@@ -302,6 +314,7 @@ export const SKILLS: Skill[] = [
     name: 'Dart',
     category: 'mobile',
     logo: 'assets/images/dart-ic.svg',
+    tint: '#1389b5',
     stars: 3,
     summary: {
       en: 'The programming language behind Flutter, which I use to write how mobile apps work.',
@@ -329,6 +342,7 @@ export const SKILLS: Skill[] = [
     name: 'SQL Server',
     category: 'database',
     logo: 'assets/images/sql-server-ic.png',
+    tint: '#c0504d',
     stars: 5,
     summary: {
       en: 'Tools for storing, finding, and managing information in a database.',
@@ -354,6 +368,7 @@ export const SKILLS: Skill[] = [
     name: 'MySQL',
     category: 'database',
     logo: 'assets/images/mysql-ic.png',
+    tint: '#2f7f98',
     stars: 5,
     summary: {
       en: 'Tools for storing, finding, and managing information in a database.',
@@ -380,6 +395,7 @@ export const SKILLS: Skill[] = [
     name: 'PostgreSQL',
     category: 'database',
     logo: 'assets/images/postgresql-ic.png',
+    tint: '#336791',
     stars: 4,
     summary: {
       en: 'Tools for storing and querying information used by an application.',
@@ -403,6 +419,7 @@ export const SKILLS: Skill[] = [
     name: 'Git',
     category: 'tools',
     logo: 'assets/images/git-ic.png',
+    tint: '#e2562d',
     stars: 5,
     summary: {
       en: 'Tools for tracking code changes, collaborating, and safely combining work.',
@@ -427,6 +444,7 @@ export const SKILLS: Skill[] = [
     name: 'Docker',
     category: 'tools',
     logo: 'assets/images/dk-ic.png',
+    tint: '#1d8fd8',
     stars: 4,
     summary: {
       en: 'Tools for packaging an app so it can run consistently across computers.',
@@ -452,6 +470,7 @@ export const SKILLS: Skill[] = [
     name: 'Linux',
     category: 'tools',
     logo: 'assets/images/ln-ic.png',
+    tint: '#c99a16',
     stars: 4,
     summary: {
       en: 'Command-line tools for managing files, apps, and servers.',
@@ -475,6 +494,7 @@ export const SKILLS: Skill[] = [
     name: 'GitLab',
     category: 'tools',
     logo: 'assets/images/gitlab-ic.png',
+    tint: '#e8702a',
     stars: 4,
     summary: {
       en: 'A hosted code workspace for sharing changes and collaborating with a team.',
@@ -499,6 +519,7 @@ export const SKILLS: Skill[] = [
     name: 'Jenkins',
     category: 'tools',
     logo: 'assets/images/jenkins-ic.png',
+    tint: '#b5483f',
     stars: 3,
     summary: {
       en: 'A tool for automating software build and deployment steps.',
@@ -522,6 +543,7 @@ export const SKILLS: Skill[] = [
     name: 'Jira',
     category: 'tools',
     logo: 'assets/images/jira-ic.png',
+    tint: '#2468d8',
     stars: 3,
     summary: {
       en: 'A project planning tool teams use to organize and track work.',
@@ -542,6 +564,7 @@ export const SKILLS: Skill[] = [
     name: 'Strapi',
     category: 'backend',
     logo: 'assets/images/strapi-ic.png',
+    tint: '#5a50f0',
     stars: 4,
     summary: {
       en: 'A headless CMS for building web services with a ready-made admin panel.',
@@ -572,6 +595,7 @@ export const SKILLS: Skill[] = [
     name: 'Vue.js',
     category: 'frontend',
     logo: 'assets/images/vue-ic.png',
+    tint: '#3fae7f',
     stars: 4,
     summary: {
       en: 'Tools for building fast, interactive websites from reusable components.',

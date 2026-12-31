@@ -1,35 +1,43 @@
-<section class="hero wrap" id="top">
-  <div class="card hero__main" appReveal>
-    <h1>Thitikorn SDE. <span>{{ lang.t(ui.hero.role) }}</span></h1>
-    <p class="hero__intro">{{ lang.t(ui.hero.intro) }}</p>
-    <div class="hero__actions">
-      <a class="button button--primary" href="#apps">
-        {{ lang.t(ui.hero.projects) }}
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
-      </a>
-      <button class="button" type="button" (click)="resume.open()">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg>
-        {{ lang.t(ui.hero.resume) }}
-      </button>
-    </div>
-  </div>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero__main" appReveal>
+      <p class="badge hero__status">{{ lang.t(ui.hero.status) }}</p>
+      <h1>
+        Thitikorn SDE.
+        <span class="hero__role">
+          {{ lang.t(ui.hero.role) }}
+          <svg viewBox="0 0 632 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12C150 3 430 1 630 9M166 14C300 6 450 5 560 7"/></svg>
+        </span>
+      </h1>
+      <p class="hero__intro">{{ lang.t(ui.hero.intro) }}</p>
 
-  <div class="card hero__photo" [appReveal]="1">
-    <div class="hero__portrait">
+      <ul class="hero__facts">
+        <li *ngFor="let fact of ui.hero.facts">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="fact.icon"/></svg>
+          <p>{{ lang.t(fact.label) }} <strong>{{ lang.t(fact.value) }}</strong></p>
+        </li>
+      </ul>
+
+      <div class="hero__actions">
+        <a class="button button--primary" href="#apps">
+          {{ lang.t(ui.hero.projects) }}
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+        </a>
+        <button class="button" type="button" (click)="resume.open()">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg>
+          {{ lang.t(ui.hero.resume) }}
+        </button>
+      </div>
+    </div>
+
+    <div class="hero__photo" [appReveal]="1">
       <img src="assets/images/me.png" width="448" height="444" [alt]="lang.t(ui.hero.portrait)"/>
-    </div>
-    <p class="hero__status">{{ lang.t(ui.hero.status) }}</p>
-  </div>
 
-  <div class="hero__facts">
-    <div class="card hero__fact" *ngFor="let fact of ui.hero.facts; let i = index" [appReveal]="i + 2">
-      <span class="hero__icon">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="fact.icon"/></svg>
-      </span>
-      <p><span class="hero__label">{{ lang.t(fact.label) }}</span> <strong>{{ lang.t(fact.value) }}</strong></p>
+      <p class="hero__place">{{ lang.t(ui.hero.facts[1].value) }}</p>
     </div>
-    <div class="card hero__skills" [appReveal]="4">
-      <p class="hero__label">{{ lang.t(ui.hero.worksWith) }}</p>
+
+    <div class="hero__tools" [appReveal]="2">
+      <p>{{ lang.t(ui.hero.worksWith) }}</p>
       <app-skill-list [skills]="skills" (openSkill)="openSkill.emit($event)"></app-skill-list>
     </div>
   </div>

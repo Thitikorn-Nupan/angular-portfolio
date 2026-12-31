@@ -45,6 +45,8 @@
   .navbar__actions .navbar__resume:hover { border-color: transparent; background: var(--solid-hover); }
 }
 
+@media (max-width: 74.99rem) { .navbar__links { gap: 1.1rem; } .navbar__links a { gap: .35rem; } }
+
 /* On phones and tablets the section links move to the bottom edge, in thumb reach. */
 @media (max-width: 61.99rem) {
   .navbar__actions { gap: .5rem; }
